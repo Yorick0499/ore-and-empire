@@ -19,7 +19,10 @@ def database_config(env,base):
         config={'ENGINE':'django.db.backends.postgresql','NAME':env.get('PGDATABASE','ore_world'),'USER':env.get('PGUSER','ore_user'),'PASSWORD':env.get('PGPASSWORD',''),'HOST':env.get('PGHOST','127.0.0.1'),'PORT':env.get('PGPORT','5432')}
         if env.get('PGSSLMODE'):config['OPTIONS']={'sslmode':env['PGSSLMODE']}
     elif engine=='sqlite':
-        options = {'timeout': 20}
+        # Acquire the writer reservation before reads in atomic blocks. A
+        # deferred read-to-write upgrade can fail immediately under contention,
+        # even with a busy timeout, when the bot worker is writing meanwhile.
+        options = {'timeout': 20, 'transaction_mode': 'IMMEDIATE'}
         if env.get('ORE_SQLITE_WAL') == '1':
             # A local save can append changed pages instead of copying them to
             # a rollback journal on every transaction. Keep durable commits.
