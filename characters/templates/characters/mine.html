@@ -9,7 +9,7 @@
 
             </div>
             <h2>{{ location.name }}</h2>
-            <p>Brutalna rzeczywistość pod kopułą. Każde uderzenie kilofa w twardą skałę przybliża Cię do bogactwa, ale wysysa siły życiowe.</p>
+            <p>{% if is_khorinis %}Przy trakcie Khorinis wydobywa się rudę dla miasta i okolicznych osad.{% else %}Ruda z kopalń Górniczej Doliny zapewnia utrzymanie jej mieszkańcom.{% endif %} Wydobycie kosztuje energię. Po zakończeniu zmiany odbierz urobek.</p>
 
             {% if profile.is_busy and not profile.action_end_time %}
                 <p>Trwa wyprawa. <a href="{% url 'adventures_page' %}">Wróć do dziennika zadań</a>.</p>
