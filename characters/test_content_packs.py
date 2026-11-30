@@ -65,7 +65,7 @@ class ItemPackTests(TestCase):
         verified=self.client.get('/przedmioty/',{'verified':'1'})
         self.assertEqual(verified.context['items'].paginator.count,519)
         self.assertContains(self.client.get('/przedmioty/',{'q':'Uriziel'}),'Uriziel')
-        self.assertContains(self.client.get('/przedmioty/',{'kind':'rune'}),'nie można jej jeszcze używać')
+        self.assertContains(self.client.get('/przedmioty/',{'kind':'rune'}),'Zaklęcie niedostępne')
         self.assertLessEqual(len(self.client.get('/sklep/').context['shop_items']),30)
 
     def test_other_game_cannot_reuse_gothic_one_keys(self):

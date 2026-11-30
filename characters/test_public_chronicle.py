@@ -19,7 +19,9 @@ class PublicChronicleTests(TestCase):
                 for view in ('login', 'register'):
                     page = self.client.get(reverse(view))
                     self.assertContains(page, CHRONICLE[key][0])
-                    self.assertContains(page, version)
+                    self.assertContains(page, 'Kronika świata')
+                    self.assertNotContains(page, 'Kronika serwera ·')
+                    self.assertEqual(page.context['chronicle']['version'], version)
                     self.assertContains(page, '<img', html=False)
                     self.assertEqual(page.context['chronicle']['title'], CHRONICLE[key][0])
                     if index < len(RELEASES) - 1:
