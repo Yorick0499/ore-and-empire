@@ -35,7 +35,7 @@ class BuildForecastTests(TestCase):
         self.assertContains(response,'potem walczysz pięściami');self.assertNotContains(response,'<button>Rozpocznij wyprawę',html=False)
     def test_training_explains_builds_reserves_and_funding(self):
         self.client.force_login(self.p.user);response=self.client.get('/trening/')
-        for phrase in ('Jak rozwijać swój build?','Łucznik','Zachowaj PN','Sprawdź wymagania awansu'):self.assertContains(response,phrase)
+        for phrase in ('Jak szkolić swoją postać?','Łucznik','Zachowaj PN','Sprawdź wymagania awansu'):self.assertContains(response,phrase)
 
 class BuildRehearsalCommandTests(SimpleTestCase):
     def test_selected_cases_are_isolated_and_missing_facts_cannot_pass(self):

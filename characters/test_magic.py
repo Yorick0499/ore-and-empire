@@ -47,7 +47,7 @@ class MagicTests(TestCase):
         self.assertEqual(self.profile.ore_balance,before-bp.base_value)
         self.client.force_login(self.profile.user)
         self.assertContains(self.client.get('/magia/'),'Kręgi magii')
-        self.assertContains(self.client.get('/przedmioty/?q=Ognisty+pocisk'),'Obsługiwane zaklęcie')
+        self.assertContains(self.client.get('/przedmioty/?q=Ognisty+pocisk'),'Sprawdź szkołę, krąg i koszt many')
     def test_mana_regeneration_preserves_fraction_and_gear_removal_does_not_refill(self):
         now=timezone.now();self.profile.current_mana=1;self.profile.mana_updated_at=now-timedelta(seconds=75);self.profile.save()
         with patch('characters.game_logic.timezone.now',return_value=now):game.refresh_player(self.profile)

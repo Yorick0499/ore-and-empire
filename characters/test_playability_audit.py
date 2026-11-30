@@ -45,7 +45,7 @@ class ShopExplanationTests(TestCase):
         self.client.force_login(self.p.user)
         page=self.client.get('/sklep-odlamkow/')
         self.assertNotContains(page,bp.name);self.assertContains(page,'Masz pełną energię.')
-        self.assertContains(page,'nie oznacza premium konta')
+        self.assertContains(page,'Płacisz tu wyłącznie odłamkami zdobytymi w grze')
         self.assertFalse(purchase_product(self.p,product.pk,uuid4()))
         self.p.refresh_from_db();self.assertEqual(self.p.premium_balance,100)
         self.assertFalse(self.p.inventory.exists())
