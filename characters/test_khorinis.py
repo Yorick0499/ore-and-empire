@@ -27,6 +27,9 @@ class TwoRealmTests(TestCase):
         self.assertEqual(page.context['server_world'].pk,self.island.pk)
         self.assertContains(page,'Port Khorinis');self.assertNotContains(page,'Zamek Starego Obozu')
         self.assertContains(self.client.get('/zycie-kolonii/'), '<h1>Khorinis nie śpi</h1>', html=True)
+        quarry = self.client.get('/kopalnia/')
+        self.assertContains(quarry, 'Przy trakcie Khorinis')
+        self.assertNotContains(quarry, 'pod kopułą')
         self.assertContains(self.client.get('/fabula/'),'Szlaki zaopatrzenia')
         from django.urls import reverse
         rankings=self.client.get(reverse('rankings_page'))
@@ -38,6 +41,7 @@ class TwoRealmTests(TestCase):
         self.client.post('/postacie/',{'profile':self.original.pk})
         self.assertContains(self.client.get('/'),'Zamek Starego Obozu')
         self.assertContains(self.client.get('/zycie-kolonii/'), '<h1>Kolonia nie śpi</h1>', html=True)
+        self.assertContains(self.client.get('/kopalnia/'), 'Ruda z kopalń Górniczej Doliny')
         self.assertEqual(self.client.get('/polowanie/?location=k2_fields').status_code,403)
 
     def test_island_bot_gives_local_mining_advice(self):
