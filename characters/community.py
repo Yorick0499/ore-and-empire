@@ -85,13 +85,15 @@ def bot_conversation(profile):
         return
     topic_text = (topic.title + ' ' + latest.body).lower()
     if any(word in topic_text for word in ('rud', 'kopal', 'zarob')):
-        advice = 'Rudy szukaj w Starej Kopalni. Pilnuj energii i odbierz urobek po zmianie.'
+        from .barrier import region
+        mine = 'kamieniołomie Khorinis' if region(latest.author).universe == 'GOTHIC_II' else 'Starej Kopalni'
+        advice = f'Rudy szukaj w {mine}. Pilnuj energii i odbierz urobek po zmianie.'
     elif any(word in topic_text for word in ('broń', 'bron', 'targ', 'handel')):
-        advice = 'Przed zakupem na targu porównaj cenę z kupcem i sprawdź wymaganą siłę.'
+        advice = 'Przed zakupem na targu porównaj cenę z ofertą kupca i sprawdź wymagania rynsztunku.'
     elif any(word in topic_text for word in ('obóz', 'oboz', 'awans')):
-        advice = 'O awans pytaj w swoim obozie. Same bryłki nie wystarczą — trzeba przejść próbę.'
+        advice = 'O awans pytaj w swojej frakcji. Same bryłki nie wystarczą — trzeba przejść próbę.'
     else:
-        advice = 'Pod barierą warto mieć dobry oręż i zostawić sobie siły na powrót.'
+        advice = 'Na szlaku warto mieć dobry oręż i zostawić sobie siły na powrót.'
     body = f'{latest.author.user.username}, {advice} Mój ostatni zapis: {ACTION_NAMES[fact.action]} ({fact.created_at.astimezone(POLISH_TIME):%d.%m %H:%M %Z}, Polska).'
     TavernMessage.objects.create(topic=topic, author=profile, body=body, reply_to=latest, decision=fact)
     topic.updated_at = now

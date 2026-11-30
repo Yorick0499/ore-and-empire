@@ -26,6 +26,7 @@ class TwoRealmTests(TestCase):
         page=self.client.get('/');self.assertEqual(page.context['profile'].pk,self.p.pk)
         self.assertEqual(page.context['server_world'].pk,self.island.pk)
         self.assertContains(page,'Port Khorinis');self.assertNotContains(page,'Zamek Starego Obozu')
+        self.assertContains(self.client.get('/zycie-kolonii/'), '<h1>Khorinis nie śpi</h1>', html=True)
         self.assertContains(self.client.get('/fabula/'),'Szlaki zaopatrzenia')
         from django.urls import reverse
         rankings=self.client.get(reverse('rankings_page'))
@@ -36,7 +37,21 @@ class TwoRealmTests(TestCase):
         self.assertEqual(current_world().pk,self.colony.pk) # ContextVar reset after response.
         self.client.post('/postacie/',{'profile':self.original.pk})
         self.assertContains(self.client.get('/'),'Zamek Starego Obozu')
+        self.assertContains(self.client.get('/zycie-kolonii/'), '<h1>Kolonia nie śpi</h1>', html=True)
         self.assertEqual(self.client.get('/polowanie/?location=k2_fields').status_code,403)
+
+    def test_island_bot_gives_local_mining_advice(self):
+        from .bots import tick_bot
+        from .community import post_message
+
+        topic = post_message(self.p, 'Gdzie wydobyć rudę?', title='Praca dla górnika')
+        bot = PlayerProfile.objects.filter(world=self.island, is_bot=True).first()
+        with world_scope(self.island):
+            self.assertTrue(tick_bot(bot, force_active=True)[1])
+        reply = topic.messages.get(author=bot)
+        self.assertIsNotNone(reply.decision_id)
+        self.assertIn('kamieniołomie Khorinis', reply.body)
+        self.assertNotIn('Starej Kopalni', reply.body)
     def test_cross_realm_market_events_story_adventures_and_gear_are_rejected(self):
         bp=ItemBluePrint.objects.filter(source_game='GOTHIC_I',merchant=True).first()
         self.assertFalse(game.buy_item_from_npc(self.p,bp))
