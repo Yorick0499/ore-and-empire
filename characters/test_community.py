@@ -93,6 +93,9 @@ class CommunityTests(TestCase):
         with patch('django.utils.timezone.now', return_value=timezone.now() + timedelta(minutes=10)):
             response = self.client.get(reverse('colony_life'))
         self.assertEqual(response.context['active_count'], 0)
+        self.assertContains(response, 'Ostatnia aktywność')
+        self.assertContains(response, 'Bot ·')
+        self.assertNotContains(response, 'między turami')
         self.assertNotContains(response, 'observation')
 
     def test_pagination_limits_and_invalid_topic(self):

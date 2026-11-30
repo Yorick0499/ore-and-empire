@@ -40,7 +40,12 @@ class WorldUpdateTests(TestCase):
         self.assertEqual(WorldRelease.objects.filter(world=self.c).count(),7)
         self.p.refresh_from_db();self.assertEqual(before,(self.p.level,self.p.ore_balance,self.p.inventory.count()))
         row=WorldRelease.objects.get(key='jarkendar');row.snapshot['title']='Zapisana odsłona';row.save();sync_releases(self.c,self.now)
-        self.assertEqual(next(r for r in release_cards(self.i) if r['key']=='jarkendar')['title'],'Zapisana odsłona')
+        card = next(r for r in release_cards(self.i) if r['key'] == 'jarkendar')
+        self.assertEqual(card['title'], 'Zapisana odsłona')
+        self.assertIn('Za portalem czekają bagna', card['notes'])
+        row.snapshot['notes'] = 'Wieści z kroniki badaczy.'
+        row.save(update_fields=['snapshot'])
+        self.assertEqual(next(r for r in release_cards(self.i) if r['key'] == 'jarkendar')['notes'], 'Wieści z kroniki badaczy.')
     def test_region_cache_can_be_invalidated_in_the_activation_scope(self):
         from .models import World
         from .barrier import region_ids,clear_region_cache
@@ -76,7 +81,7 @@ class WorldUpdateTests(TestCase):
         with patch('django.utils.timezone.now',return_value=self.now):
             self.assertEqual(self.reward()[:2],(1200,12500));self.assertFalse(RegionalEventUse.objects.exists())
             self.client.force_login(self.p.user);before=(self.p.ore_balance,self.p.experience,WorldRelease.objects.count())
-            for _ in range(2):self.assertContains(self.client.get('/wydarzenia/'),'Aktualizacje żyjącego świata')
+            for _ in range(2):self.assertContains(self.client.get('/wydarzenia/'),'Kronika odkryć świata')
             self.p.refresh_from_db();self.assertEqual(before,(self.p.ore_balance,self.p.experience,WorldRelease.objects.count()));self.assertFalse(RegionalEventUse.objects.exists())
     def test_rewards_have_shared_daily_currency_and_action_caps(self):
         self.event()

@@ -133,7 +133,7 @@ class NkInstallationTests(TestCase):
         for section,count in [('creatures',85),('npcs',352),('waypoints',35)]:
             response=self.client.get('/przedmioty/',{'section':section});self.assertEqual(response.status_code,200)
             self.assertEqual(response.context['rows'].paginator.count,count);self.assertLessEqual(len(response.context['rows']),24)
-            self.assertContains(response,'nie oznacza dostępnej walki')
+            self.assertContains(response,'Dostępne szlaki znajdziesz')
 
 class DeliveryPolicyReplayTests(SimpleTestCase):
     def test_new_delivery_priority_does_not_change_v22_replay(self):

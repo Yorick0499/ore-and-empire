@@ -17,6 +17,14 @@ RELEASES=(
 )
 MILESTONES={r[-1] for r in RELEASES if r[-1]}
 
+CHRONICLE_NOTES = {
+    'barrier': 'Po upadku Bariery otwierają się trakty między Kolonią a Khorinis. Obozy i kupcy spotykają się na wspólnych szlakach.',
+    'jarkendar': 'Za portalem czekają bagna, kanion i kamienni strażnicy. Kto chce ruszyć za Krukiem, musi najpierw otworzyć własną drogę przez portal.',
+    'night': 'Na traktach Khorinis pojawili się Poszukiwacze. Wśród zleceń i kamiennych tablic kryją się wskazówki, dokąd ruszyć dalej.',
+    'dragons': 'Smoki zajęły cztery kryjówki. Wyprawa do każdej z nich wymaga własnego przydziału.',
+    'orc-war': 'Po powrocie z Irdorath wciąż trzeba strzec dróg przed orkowymi patrolami. Co piąty tydzień gildie mogą wspólnie stawić czoła orkowskiemu wodzowi.',
+}
+
 # Minimum duration after the preceding public release. The earned discovery
 # remains a separate requirement, and opening the Barrier keeps its own rules.
 MINIMUM_DAYS = {'jarkendar': 2, 'night': 1, 'dragons': 1, 'irdorath': 2, 'orc-war': 1}
@@ -92,11 +100,13 @@ def release_cards(world):
     for key, version, title, notes, art, milestone in RELEASES:
         row = rows.get(key)
         snapshot = row.snapshot if row else {}
+        recorded_notes = snapshot.get('notes', notes)
         previous = rows.get(PREVIOUS_RELEASE.get(key))
         earliest = previous.released_at + timedelta(days=MINIMUM_DAYS[key]) if paced and milestone and previous and not row else None
         cards.append({
             'key': key, 'version': snapshot.get('version', version), 'title': snapshot.get('title', title),
-            'notes': snapshot.get('notes', notes), 'art': snapshot.get('art', art),
+            'notes': CHRONICLE_NOTES.get(key, notes) if recorded_notes == notes else recorded_notes,
+            'art': snapshot.get('art', art),
             'released_at': row.released_at if row else None, 'available': bool(row),
             'bot_arrivals': row.bot_arrivals if row else None, 'earliest': earliest,
             'requirement': labels.get(milestone, 'Upadek Bariery'),
