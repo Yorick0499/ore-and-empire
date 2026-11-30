@@ -39,7 +39,7 @@ class CommunityTests(TestCase):
         self.client.force_login(self.human.user)
         for _ in range(2):
             response = self.client.get(reverse('colony_life'))
-            self.assertContains(response, 'Brak świeżego sygnału')
+            self.assertContains(response, 'Brak niedawnej aktywności')
             self.client.get(reverse('tavern_page'), {'topic': topic.pk})
         self.assertFalse(BotDecision.objects.exists())
         self.assertEqual(topic.messages.count(), 1)
