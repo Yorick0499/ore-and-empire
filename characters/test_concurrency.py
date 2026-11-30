@@ -16,6 +16,54 @@ from . import game_logic as game
 from .scheduler_lease import SchedulerGuard,LeaseLost
 
 class DatabaseConfigTests(SimpleTestCase):
+    def test_sqlite_atomic_write_waits_for_existing_writer(self):
+        from pathlib import Path
+        import subprocess
+        import sys
+        import tempfile
+        from django.conf import settings
+        from ore_empire.database import sqlite_environment
+
+        code = '''
+import django, sqlite3, threading
+django.setup()
+from django.db import connection, transaction
+
+with connection.cursor() as cursor:
+    cursor.execute('CREATE TABLE counter (value integer NOT NULL)')
+    cursor.execute('INSERT INTO counter VALUES (0)')
+
+locked, read, committed = (threading.Event() for _ in range(3))
+def worker():
+    with sqlite3.connect(connection.settings_dict['NAME']) as db:
+        db.execute('BEGIN IMMEDIATE')
+        db.execute('UPDATE counter SET value = 1')
+        locked.set()
+        read.wait(0.25)
+    committed.set()
+
+thread = threading.Thread(target=worker)
+thread.start()
+assert locked.wait(5)
+with transaction.atomic(), connection.cursor() as cursor:
+    cursor.execute('SELECT value FROM counter')
+    seen = cursor.fetchone()[0]
+    read.set()
+    assert committed.wait(5)
+    cursor.execute('UPDATE counter SET value = %s', [seen + 1])
+thread.join()
+with connection.cursor() as cursor:
+    cursor.execute('SELECT value FROM counter')
+    assert cursor.fetchone() == (2,)
+'''
+        with tempfile.TemporaryDirectory() as tmp:
+            env = sqlite_environment(Path(tmp) / 'isolated.sqlite3')
+            env.update(DJANGO_SETTINGS_MODULE='ore_empire.settings', ORE_SQLITE_WAL='1',
+                       DEBUG='False', SECRET_KEY='sqlite-contention-test-only', PYTHON_DOTENV_DISABLED='1')
+            result = subprocess.run([sys.executable, '-c', code], cwd=settings.BASE_DIR,
+                                    env=env, capture_output=True, text=True, timeout=20)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_sqlite_isolated_environment_cannot_inherit_postgresql(self):
         from unittest.mock import patch
         from ore_empire.database import database_config,sqlite_environment
