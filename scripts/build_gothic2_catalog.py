@@ -9,6 +9,22 @@ from pathlib import Path
 from urllib.parse import unquote,quote
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from characters.gothic2_sources import parse_index,index_digest,infobox_for,numeric_stats,plain,scalar_bonuses,reviewed_infobox,image_selection,restorative_effect
+from characters.gothic2_descriptions import describe
+
+
+def _local_verified_images(assets,assets_root):
+    from characters.asset_packs import validate_image
+    by_name={}
+    for entry in assets.values():
+        if entry.get('game')!='GOTHIC_II_NK' or not entry.get('selected_file') or not entry.get('path'):continue
+        norm=entry['selected_file'].replace('_',' ').strip()
+        if norm in by_name:continue
+        file_path=assets_root.parent/entry['path']
+        if not file_path.is_file():continue
+        meta=validate_image(file_path.read_bytes(),entry.get('mime'))
+        if all(entry.get(k)==meta[k] for k in ('sha256','width','height','mime')):
+            by_name[norm]=entry
+    return by_name
 
 
 def build(cache,output,assets_root):
@@ -21,6 +37,8 @@ def build(cache,output,assets_root):
         for page in data['pages']:
             if page.get('revisions'):pages[page['title']]=page
     manifest_path=assets_root/'gothicpedia.json';assets=json.loads(manifest_path.read_bytes())
+    from characters.item_catalog import NUMBER_FIELDS
+    local_images=_local_verified_images(assets,assets_root)
     images=json.loads((cache/'images/results.json').read_bytes());selections={};items=[];new_files={}
     fallback={'weapon':'k2_item_sword','armor':'k2_item_armor','ring':'k2_item_ring','amulet':'k2_item_amulet','rune':'k2_item_rune','scroll':'k2_item_scroll','ammo':'k2_item_arrow','belt':'k2_item_ring','quest':'k2_item_scroll','consumable':'item_g2nk_itpo_health_01' if 'item_g2nk_itpo_health_01' in assets else 'item_healing'}
     for row in groups['items']:
@@ -30,9 +48,9 @@ def build(cache,output,assets_root):
         page=pages.get(title);text=page['revisions'][0]['slots']['main']['content'] if page else ''
         revision=page['revisions'][0]['revid'] if page else None
         box=reviewed_infobox(text,row['code'],reviewed[code],revision) if code in reviewed else infobox_for(text,row['code'])
-        facts=numeric_stats(box,kind) if box else {}
+        facts=dict(reviewed[code]['stats']) if (code in reviewed and 'stats' in reviewed[code]) else (numeric_stats(box,kind) if box else {})
         weapon_type='twohand' if row['section']=='Broń dwuręczna' else 'bow' if row['section']=='Łuki' else 'crossbow' if row['section']=='Kusze' else 'onehand'
-        stats={k:v for k,v in facts.items() if k!='value'}
+        stats={k:v for k,v in facts.items() if k in NUMBER_FIELDS}
         technical=bool(re.search(r'storyhelp|fonttest|inserten|testbook|storyletter|storyhelpletter',code+' '+row['name'],re.I))
         active=False
         if kind=='weapon':active='damage' in facts and bool({'required_strength','required_dexterity'}&facts.keys()) and facts.get('value',0)>0
@@ -47,7 +65,8 @@ def build(cache,output,assets_root):
             'itbe_addon_mc':('Zbroja z pancerzy pełzaczy',['itar_djg_crawler']),
         }
         set_armors={armor for _,armors in sets.values() for armor in armors}
-        if extra and extra.lower() not in {'brak','-','brak.'} and not scalar_bonuses(extra) and code not in sets and code not in set_armors:active=False
+        reviewed_scalar=code in reviewed and 'stats' in reviewed[code]
+        if extra and extra.lower() not in {'brak','-','brak.'} and not scalar_bonuses(extra) and not reviewed_scalar and code not in sets and code not in set_armors:active=False
         restore=restorative_effect(box) if box and kind=='consumable' else {}
         if restore and facts.get('value',0)>0:active=True
 
@@ -77,7 +96,9 @@ def build(cache,output,assets_root):
         if kind=='weapon':item.update(weapon_type=weapon_type,damage_type='arrow' if weapon_type in {'bow','crossbow'} else 'weapon')
         if kind=='ammo':metadata['ammo_type']='bolt' if 'bolt' in code else 'arrow'
         if not active:metadata['reference_only_reason']='Unresolved source variant or unsupported effects/category; not merchant stock.'
+        metadata['browser_description']=describe(row['code'],kind,row['section'],facts,active=active,technical=technical,gate=gate,faction=faction,set_label=sets[code][0] if code in sets else '',restore=restore)
         filename=image_selection(box,kind);image=images.get(filename,{})
+        local_match=local_images.get(filename.replace('_',' ').strip()) if filename else None
         if 'meta' in image:
             meta=image['meta'];info=image['info'];extension={'image/png':'.png','image/jpeg':'.jpg','image/webp':'.webp'}[meta['mime']]
             relative='characters/art/packs/gothic_ii_nk/'+meta['sha256']+extension
@@ -87,13 +108,23 @@ def build(cache,output,assets_root):
             new_files[relative]=body;art_key='item_g2nk_'+code
             assets[art_key]={'title':row['name'],'path':relative,'source':row['source'],'original':info['url'],'download':info.get('thumburl',info['url']),'selected_file':filename,'game':'GOTHIC_II_NK','pack_version':1,'type':'item','mapping':'code-matched-infobox','source_revision':metadata['source_revision'],**meta,'attribution':{'source':'Gothicpedia','rights':'Game artwork: Piranha Bytes / respective rights holders. Fan reference; no license grant.','license_reported':info.get('extmetadata',{}).get('LicenseShortName',{}).get('value','not specified')}}
             selections[art_key]={'page':title,'file':filename,'code':row['code'],'revision':metadata['source_revision']}
+        elif local_match is not None:
+            art_key='item_g2nk_'+code
+            assets[art_key]={**local_match,'title':row['name'],'source':row['source'],'selected_file':filename,'type':'item','mapping':'code-matched-infobox','source_revision':metadata['source_revision']}
+            assets[art_key].pop('mapped_from',None)
+            selections[art_key]={'page':title,'file':filename,'code':row['code'],'revision':metadata['source_revision']}
         else:
-            art_key='item_g2nk_'+code;target=fallback.get(kind,'k2_item_amulet')
-            if weapon_type in {'bow','crossbow'} and kind=='weapon':target='k2_item_bow'
-            if kind=='ammo' and 'bolt' in code:target='k2_item_bolt'
-            assets[art_key]={**assets[target],'mapping':'category-reference','mapped_from':target}
+            art_key='item_g2nk_'+code
+            existing=assets.get(art_key)
+            if existing and existing.get('game')=='GOTHIC_II_NK' and existing.get('mapping') in {'code-matched-art','reviewed-source-art'} and (assets_root.parent/existing.get('path','')).is_file():
+                pass
+            else:
+                target=fallback.get(kind,'k2_item_amulet')
+                if weapon_type in {'bow','crossbow'} and kind=='weapon':target='k2_item_bow'
+                if kind=='ammo' and 'bolt' in code:target='k2_item_bolt'
+                assets[art_key]={**assets[target],'mapping':'category-reference','mapped_from':target}
         item['art_key']=art_key;items.append(item)
-    pack={'schema':1,'game':'GOTHIC_II_NK','version':1,'source':source['title'],'source_revision':source['revid'],'items':items}
+    pack={'schema':1,'game':'GOTHIC_II_NK','version':2,'source':source['title'],'source_revision':source['revid'],'items':items}
     index={'schema':1,'game':'GOTHIC_II_NK','source':'https://gothic.fandom.com/pl/wiki/Lista_kod%C3%B3w_do_Gothic_II%3A_Noc_Kruka','revision':source['revid'],'retrieved':'2026-11-12','counts':{k:len(v) for k,v in groups.items()},'digests':{k:index_digest(v) for k,v in groups.items()},'scope':'All insertion identities from pinned source; not proof of complete gameplay or quest coverage.',**groups}
     from characters.item_catalog import validate_pack
     validate_pack(json.dumps(pack).encode())

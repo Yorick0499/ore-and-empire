@@ -39,19 +39,40 @@ def proposals(cache,root=ROOT):
     return result
 
 
+def _local_verified_images(manifest,target):
+    by_name={}
+    for entry in manifest.values():
+        if entry.get('game')!='GOTHIC_II_NK' or not entry.get('selected_file') or not entry.get('path'):continue
+        norm=entry['selected_file'].replace('_',' ').strip()
+        if norm in by_name:continue
+        asset=target.parent/entry['path']
+        if not asset.is_file():continue
+        meta=validate_image(asset.read_bytes(),entry.get('mime'))
+        if all(entry.get(k)==meta[k] for k in ('sha256','width','height','mime')):
+            by_name[norm]=entry
+    return by_name
+
+
 def publish(cache,root=ROOT):
-    target=root/'characters/static/characters';path=target/'gothicpedia.json';manifest=json.loads(path.read_text());images=json.loads((cache/'images/results.json').read_text());rows=proposals(cache,root);coverage={}
+    target=root/'characters/static/characters';path=target/'gothicpedia.json';manifest=json.loads(path.read_text());local_images=_local_verified_images(manifest,target);images=json.loads((cache/'images/results.json').read_text());rows=proposals(cache,root);coverage={}
     for key,row in rows.items():
         selected=next((name for name in row['candidates'] if 'meta' in images.get(name,{})),None)
-        if not selected:
+        local_name=None if selected else next((name for name in row['candidates'] if name.replace('_',' ').strip() in local_images),None)
+        if not selected and not local_name:
             coverage[key]={**row,'status':'reference','reason':'No validated code-matched G2 image in pinned source/cache.'};continue
-        image=images[selected];body=(cache/'images'/image['file']).read_bytes();meta=validate_image(body)
-        if meta!=image['meta']:raise ValueError('Supplement image hash mismatch')
-        relative='characters/art/packs/gothic_ii_nk/'+meta['sha256']+{'image/png':'.png','image/jpeg':'.jpg','image/webp':'.webp'}[meta['mime']];asset=target.parent/relative
-        if asset.exists() and asset.read_bytes()!=body:raise ValueError('Immutable asset collision')
-        if not asset.exists():asset.write_bytes(body)
-        info=image['info'];manifest[key]={'title':row['title'],'path':relative,'source':row['source'],'original':info['url'],'download':info.get('thumburl',info['url']),'selected_file':selected,'game':'GOTHIC_II_NK','pack_version':1,'type':'item' if key.startswith('item_') else 'illustration','mapping':row.get('mapping','code-matched-art'),'source_revision':row['source_revision'],**meta,'attribution':{'source':'Gothicpedia','rights':'Game artwork: Piranha Bytes / respective rights holders. Fan reference; no license grant.','license_reported':info.get('extmetadata',{}).get('LicenseShortName',{}).get('value','not specified')}}
-        coverage[key]={**row,'status':'code-matched-art','selected_file':selected}
+        if selected:
+            image=images[selected];body=(cache/'images'/image['file']).read_bytes();meta=validate_image(body)
+            if meta!=image['meta']:raise ValueError('Supplement image hash mismatch')
+            relative='characters/art/packs/gothic_ii_nk/'+meta['sha256']+{'image/png':'.png','image/jpeg':'.jpg','image/webp':'.webp'}[meta['mime']];asset=target.parent/relative
+            if asset.exists() and asset.read_bytes()!=body:raise ValueError('Immutable asset collision')
+            if not asset.exists():asset.write_bytes(body)
+            info=image['info'];manifest[key]={'title':row['title'],'path':relative,'source':row['source'],'original':info['url'],'download':info.get('thumburl',info['url']),'selected_file':selected,'game':'GOTHIC_II_NK','pack_version':1,'type':'item' if key.startswith('item_') else 'illustration','mapping':row.get('mapping','code-matched-art'),'source_revision':row['source_revision'],**meta,'attribution':{'source':'Gothicpedia','rights':'Game artwork: Piranha Bytes / respective rights holders. Fan reference; no license grant.','license_reported':info.get('extmetadata',{}).get('LicenseShortName',{}).get('value','not specified')}}
+            coverage[key]={**row,'status':'code-matched-art','selected_file':selected}
+        else:
+            base=local_images[local_name.replace('_',' ').strip()]
+            manifest[key]={**base,'title':row['title'],'source':row['source'],'selected_file':local_name,'type':'item' if key.startswith('item_') else 'illustration','mapping':row.get('mapping','code-matched-art'),'source_revision':row['source_revision']}
+            manifest[key].pop('mapped_from',None)
+            coverage[key]={**row,'status':'code-matched-art','selected_file':local_name}
     aliases={'g2nk_summoned_demon':'g2nk_demon','g2nk_summoned_zombie':'g2nk_zombie01',
         'jark_lurker':'g2nk_lurker','jark_mantis':'g2nk_blattcrawler','jark_razor':'g2nk_razor','jark_bloodhound':'g2nk_bloodhound','jark_swampshark':'g2nk_swampshark','jark_guardian':'g2nk_stoneguardian','jark_crypt_boss':'g2nk_stoneguardian'}
     item_references={

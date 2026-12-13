@@ -29,6 +29,8 @@ def validate_pack(raw):
         if not isinstance(item.get('original_stats'),dict): raise ValueError('Missing factual provenance')
         restore=item['original_stats'].get('browser_restore',{})
         if not isinstance(restore,dict) or set(restore)-{'health','mana','health_percent','mana_percent'} or any(type(v) is not int or not 0<=v<=(100 if k.endswith('percent') else 10000) for k,v in restore.items()):raise ValueError('Invalid restorative effect')
+        description=item['original_stats'].get('browser_description','')
+        if not isinstance(description,str) or len(description)>280:raise ValueError('Invalid item description')
         for field in NUMBER_FIELDS & item.keys():
             if type(item[field]) is not int or not 0<=item[field]<=1000000: raise ValueError('Invalid numeric stat')
         if item.get('weapon_type','onehand') not in {'onehand','twohand','bow','crossbow'} or item.get('damage_type','weapon') not in {'weapon','arrow','fire','magic'}: raise ValueError('Invalid weapon type')
@@ -45,7 +47,9 @@ def install_catalog(raw):
         if previous.sha256!=digest: raise ValueError('Version already exists with different content; increment the version')
         if ItemBluePrint.objects.filter(catalog_key__in=[i['key'] for i in data['items']]).count()==len(data['items']):return previous,0
     source_game='GOTHIC_II' if data['game']=='GOTHIC_II_NK' else data['game']
-    reference=json.loads((PACK_PATH.parent/"gothic1-items-v2-reference.json").read_bytes()) if data['game']=='GOTHIC_I' else {'items':[]}
+    reference_file = "gothic1-items-v2-reference.json" if data['game']=='GOTHIC_I' else "gothic2-items-v1-reference.json"
+    reference_path = PACK_PATH.parent / reference_file
+    reference=json.loads(reference_path.read_bytes()) if reference_path.exists() else {'items':[]}
     old_items={i["key"]:i for i in reference["items"]}
     created=0
     for item in data['items']:
@@ -59,8 +63,9 @@ def install_catalog(raw):
             if blueprint.source_game not in {'adaptation',source_game}: raise ValueError('Cannot overwrite another game catalog')
             old=old_items.get(item['key'])
             active=NUMBER_FIELDS | (OPTION_FIELDS-{'art_key'}) | {'name','kind'}
-            # Repair only untouched v2 definitions. Operator-tuned balance survives.
-            if data['version']>=3 and old and blueprint.catalog_key==item['key'] and all(getattr(blueprint,k)==old.get(k,ItemBluePrint._meta.get_field(k).get_default()) for k in active):
+            upgrade_version = 3 if data['game']=='GOTHIC_I' else 2
+            # Repair only untouched prior-version definitions. Operator-tuned balance survives.
+            if data['version']>=upgrade_version and old and blueprint.catalog_key==item['key'] and all(getattr(blueprint,k)==old.get(k,ItemBluePrint._meta.get_field(k).get_default()) for k in active):
                 for k in active:setattr(blueprint,k,defaults.get(k,ItemBluePrint._meta.get_field(k).get_default()))
             blueprint.catalog_key=item['key'];blueprint.source_url=item['source'];blueprint.source_game=source_game;blueprint.original_stats=item['original_stats']
             if item.get('art_key'): blueprint.art_key=item['art_key']

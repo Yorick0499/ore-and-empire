@@ -79,3 +79,8 @@ Zwój G2.png|Zwój
         with self.assertRaisesMessage(ValueError,'new-axe'):validate_coverage(pack,index,{'axe':{'mapping':'category-reference'}})
         pack['items'][0]['merchant']=False
         self.assertEqual(validate_coverage(pack,index,{'axe':{'mapping':'category-reference'}})['source_matched_items'],0)
+
+    def test_reviewed_quest_art_variants_are_source_matched(self):
+        manifest=json.loads(MANIFEST_PATH.read_bytes())
+        for key in ('item_g2nk_itmi_goldplate_mis','item_g2nk_itmi_ornament_addon','item_g2nk_itmi_ornament_addon_vatras'):
+            self.assertEqual(manifest[key]['mapping'],'reviewed-source-art',key)

@@ -368,8 +368,12 @@ class ItemBluePrint(models.Model):
     def original_rows(self):
         names = {'damage':'Obrażenia','requirement':'Wymagany atrybut broni','reach':'Zasięg','cut_damage':'Obrażenia sieczne','blunt_damage':'Obrażenia obuchowe','value':'Cena G1','base_value':'Cena G1','availability':'Najwcześniejszy rozdział G1','weapon_prot':'Ochrona przed bronią','arrow_prot':'Ochrona przed pociskami','fire_prot':'Ochrona przed ogniem','magic_prot':'Ochrona przed magią','life_bonus':'Bonus życia','mana_bonus':'Bonus many','strength_bonus':'Bonus siły','dexterity_bonus':'Bonus zręczności','effect':'Efekt G1','browser_price':'Cena adaptacji (nie G1)'}
         if self.source_game=="GOTHIC_II":
-            names.update(value="Cena źródłowa G2 NK (złoto)",base_value="Cena źródłowa G2 NK (złoto)",effect="Efekt źródłowy G2 NK",browser_price="Cena adaptacji (ruda)",required_strength="Wymagana siła",required_dexterity="Wymagana zręczność")
+            names.update(value="Cena źródłowa G2 NK (złoto)",base_value="Cena źródłowa G2 NK (złoto)",effect="Efekt źródłowy G2 NK",browser_price="Cena adaptacji (ruda)",required_strength="Wymagana siła",required_dexterity="Wymagana zręczność",source_circle="Krąg magii G2 NK",source_mana_cost="Koszt many G2 NK")
         return [(label,self.original_stats[key]) for key,label in names.items() if key in self.original_stats]
+
+    @property
+    def catalog_description(self):
+        return (self.original_stats or {}).get('browser_description','')
 
     @property
     def kind_name(self):
