@@ -658,7 +658,46 @@ python manage.py validate_content
 <h3 id="doc-contributing--dokumentacja-i-prawa-do-wkadu">Dokumentacja i prawa do wkładu</h3>
 <p>Zmieniaj instrukcje razem z zachowaniem gry. Zachowaj datę i rewizję historycznych pomiarów. Przy zmianie danych odśwież <code>python scripts/build_content_reference.py</code>. Przy zmianie rozdziałów książki zainstaluj <code>requirements-docs.txt</code>, uruchom <code>python scripts/build_public_docs.py</code> i potwierdź wynik przez <code>--check</code>. Publikuj tylko oczyszczone zasoby z opisem pochodzenia. <a href="#doc-index">Indeks i generatory</a>.</p>
 <p>Autorski wkład przesyłasz na warunkach <a href="https://github.com/Yorick0499/ore-and-empire/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">AGPL v3</a> i <a href="https://github.com/Yorick0499/ore-and-empire/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">NOTICE</a>. Odmienne warunki wymagają osobnego uzgodnienia. Dołącz tylko materiał, który masz prawo udostępnić na wskazanych warunkach. Materiał zewnętrzny wymaga wskazania autora, źródła, wersji i licencji lub zgody pozwalającej użyć go w repozytorium. <a href="#doc-licensing">Pełny zakres i wyjątki</a>.</p></article><article id="doc-agents" class="chapter" data-doc-section tabindex="-1"><div class="chapter-meta"><span>Licencja i współtworzenie</span><span>AGENTS.md</span><a href="https://github.com/Yorick0499/ore-and-empire/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer">Źródło Markdown ↗</a></div><h2 id="doc-agents--ore-empire-instrukcje-dla-agentow">Ore &amp; Empire · instrukcje dla agentów</h2>
-<p>Polskojęzyczne MMORPG przeglądarkowe na Django. Gracz jest mieszkańcem Kolonii albo Khorinis, obok ludzi i jawnych botów. Śniący łączy dwa początki bez utraty dorobku. Zachowuj zróżnicowane buildy, znaczenie rang, grywalność solo z botami i lekkie uruchomienie lokalne. Bieżące priorytety i odłożony zakres G2NK opisuje <a href="#doc-roadmap">roadmapa</a>.</p>
+<p>Polskojęzyczne MMORPG przeglądarkowe (Django 6.1, Python 3.12/3.13, SQLite lokalnie, PostgreSQL współbieżność/produkcja). Dwa początki (Kolonia i Khorinis) łączą się po Śniącym w jeden świat bez utraty dorobku; sześć frakcji × 8 rang, 0–500 botów regułowych, zegar <code>Europe/Warsaw</code> 1:1, brak kont premium i płatności. Priorytety i odłożony zakres G2NK: <a href="#doc-roadmap">roadmapa</a> (otwarte issues: <code>#9</code>, <code>#10</code>, <code>#32</code>).</p>
+<h3 id="doc-agents--budzet-tokenow-i-szybka-nawigacja">Budżet tokenów i szybka nawigacja</h3>
+<ol>
+<li><strong>Nie wczytuj ciężkich i wygenerowanych plików</strong>: <code>docs/dokumentacja.html</code> (47 MB), <code>characters/data/*.json</code> (2,6 MB), <code>docs/GAME_CONTENT.md</code> (68 KB), <code>docs/reports/*.json</code>, <code>characters/static/</code>, <code>docs/screenshots/</code>. Do JSON używaj jednolinijkowca w Pythonie.</li>
+<li><strong>Szukaj chirurgicznie przed czytaniem plików</strong>:
+   - Moduł, model, widok, URL i testy jednym wywołaniem: <code>python3 .agents/scripts/locate.py &lt;fraza&gt;</code>
+   - Bezpieczne przeszukiwanie kodu (uwaga: <code>rg</code> może nie być zainstalowane): <code>python3 .agents/scripts/locate.py --grep &lt;wzorzec&gt;</code> lub <code>git grep -n &lt;wzorzec&gt; -- ':!docs/dokumentacja.html' ':!characters/data/*.json' ':!docs/reports/*.json'</code>
+   - Duże pliki (<code>characters/models.py</code>, <code>characters/views.py</code>, <code>characters/bots.py</code>) czytaj wyłącznie zakresem linii wskazanym przez <code>locate.py</code>.</li>
+<li><strong>Wczytaj pełny runbook dopiero gdy zadanie tego wymaga</strong> (progressive disclosure w <code>.agents/skills/</code>):</li>
+</ol>
+<div class="table-wrap" role="region" aria-label="Tabela dokumentacji — przewijaj w poziomie" tabindex="0"><table>
+<thead>
+<tr>
+<th>Zadanie</th>
+<th>Skill (ładuj na żądanie)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mapa modułów, 62 modeli, 34 komend i zapytań JSON</td>
+<td><a href="https://github.com/Yorick0499/ore-and-empire/blob/main/.agents/skills/codebase-navigator/SKILL.md" target="_blank" rel="noopener noreferrer">codebase-navigator</a></td>
+</tr>
+<tr>
+<td>Mechaniki gry, walka, rangi, Bariera, boty, SQLite/PG</td>
+<td><a href="https://github.com/Yorick0499/ore-and-empire/blob/main/.agents/skills/gameplay-and-bots/SKILL.md" target="_blank" rel="noopener noreferrer">gameplay-and-bots</a></td>
+</tr>
+<tr>
+<td>Dobór testów, symulacje buildów/Bariery/współbieżności</td>
+<td><a href="https://github.com/Yorick0499/ore-and-empire/blob/main/.agents/skills/testing-and-simulations/SKILL.md" target="_blank" rel="noopener noreferrer">testing-and-simulations</a></td>
+</tr>
+<tr>
+<td>Katalogi, <code>GAME_CONTENT.md</code>, <code>dokumentacja.html</code>, manifesty</td>
+<td><a href="https://github.com/Yorick0499/ore-and-empire/blob/main/.agents/skills/docs-and-content-sync/SKILL.md" target="_blank" rel="noopener noreferrer">docs-and-content-sync</a></td>
+</tr>
+<tr>
+<td>Gałęzie, PR-y, szablony <code>.github/</code>, audyt zależności</td>
+<td><a href="https://github.com/Yorick0499/ore-and-empire/blob/main/.agents/skills/git-pr-and-security/SKILL.md" target="_blank" rel="noopener noreferrer">git-pr-and-security</a></td>
+</tr>
+</tbody>
+</table></div>
 <h3 id="doc-agents--szybka-orientacja">Szybka orientacja</h3>
 <div class="table-wrap" role="region" aria-label="Tabela dokumentacji — przewijaj w poziomie" tabindex="0"><table>
 <thead>
@@ -669,28 +708,32 @@ python manage.py validate_content
 </thead>
 <tbody>
 <tr>
-<td>Start, konfiguracja, HTTP i wdrażanie</td>
-<td><code>play.py</code>, <code>ore_empire/</code>, <code>deploy/</code>, <a href="#doc-readme">README</a></td>
+<td>Start, ustawienia, baza, HTTP, produkcja</td>
+<td><code>play.py</code>, <code>ore_empire/settings.py</code>, <code>ore_empire/database.py</code>, <code>deploy/</code>, <a href="#doc-readme">README</a></td>
 </tr>
 <tr>
-<td>Reguły gry, baza i migracje</td>
-<td><code>characters/</code>, <code>characters/models.py</code>, <code>characters/migrations/</code></td>
+<td>Modele, migracje, admin</td>
+<td><code>characters/models.py</code>, <code>characters/migrations/</code>, <code>characters/admin.py</code>, <code>characters/admin_tools.py</code></td>
 </tr>
 <tr>
-<td>Światy, rangi i walki</td>
-<td><code>realms.py</code>, <code>barrier.py</code>, <code>world_releases.py</code>, <code>faction_advancement.py</code>, <code>game_logic.py</code>, <code>equipment.py</code>, <code>magic.py</code> w <code>characters/</code></td>
+<td>Światy, Bariera, rangi i odsłony</td>
+<td><code>realms.py</code>, <code>barrier.py</code>, <code>sleeper.py</code>, <code>world_releases.py</code>, <code>faction_advancement.py</code>, <code>faction_trials.py</code>, <code>rank_content.py</code> w <code>characters/</code></td>
 </tr>
 <tr>
-<td>Boty, handel i saldo</td>
-<td><code>bots.py</code>, <code>bot_personalities.py</code>, <code>market_*</code>, <code>economic_ledger.py</code> w <code>characters/</code></td>
+<td>Walka, sprzęt, magia, fabuła</td>
+<td><code>game_logic.py</code>, <code>equipment.py</code>, <code>release_equipment.py</code>, <code>magic.py</code>, <code>story_quests.py</code>, <code>khorinis.py</code>, <code>jarkendar.py</code> w <code>characters/</code></td>
 </tr>
 <tr>
-<td>UI, dane i raporty</td>
-<td><code>characters/templates/</code>, <code>characters/static/</code>, <code>characters/data/</code>, <a href="#doc-index">indeks dokumentacji</a></td>
+<td>Boty, kolejka, rynek i saldo</td>
+<td><code>bots.py</code>, <code>bot_arrivals.py</code>, <code>bot_personalities.py</code>, <code>realm_scheduler.py</code>, <code>market_*</code>, <code>economic_ledger.py</code> w <code>characters/</code></td>
 </tr>
 <tr>
-<td>Testy i CI</td>
-<td><code>characters/test_*.py</code>, <code>characters/playtest_*.py</code>, <code>.github/workflows/ci.yml</code></td>
+<td>UI, profile, kroniki, dane i dokumenty</td>
+<td><code>characters/templates/</code>, <code>public_profiles.py</code>, <code>resident_chronicle.py</code>, <a href="#doc-index">indeks dokumentacji</a></td>
+</tr>
+<tr>
+<td>Testy, symulacje i CI</td>
+<td><code>characters/test_*.py</code>, <code>characters/playtest_*.py</code>, <code>scripts/simulate_ranked.py</code>, <code>.github/workflows/ci.yml</code></td>
 </tr>
 <tr>
 <td>Audyt i aktualizacje zależności</td>
@@ -698,14 +741,14 @@ python manage.py validate_content
 </tr>
 </tbody>
 </table></div>
-<h3 id="doc-agents--praca-w-repozytorium">Praca w repozytorium</h3>
+<h3 id="doc-agents--zasady-inzynierskie-i-repozytorium">Zasady inżynierskie i repozytorium</h3>
 <ol>
-<li>Sprawdź <code>git status</code>, aktualny <code>origin/main</code>, odpowiednie issue i zakres zmiany. Pracuj na osobnej gałęzi <code>codex/...</code> lub przekazanej gałęzi. Zachowaj zastane zmiany użytkownika. Oceń CI dla dokładnej rewizji przed scaleniem. Operacje zdalne wykonuj w granicach zlecenia. Stosuj szablony z <code>.github/</code> także przy pracy przez CLI lub API. <a href="https://github.com/Yorick0499/ore-and-empire/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Zgłaszanie podatności</a>.</li>
-<li>Użyj <code>rg</code>, czytaj właściwe fragmenty i sąsiadujące testy. Zacznij od wiersza z tabeli i linków do potrzebnych dokumentów. Pomijaj w kontekście wygenerowane <code>docs/dokumentacja.html</code>, wielkie katalogi JSON i grafiki. W raportach zbieraj liczniki i próbki błędów. Używaj osobnych baz i ścieżek wyjścia dla niezależnych symulacji.</li>
-<li>Prowadź zwykłe akcje gracza i bota przez wspólne serwisy. Zachowaj zakres regionów, bramki osobiste i globalne, księgi zasobów, idempotencję, blokady i zgodność starych zapisów. Bot wykonuje jedną zwykłą akcję lub odpoczywa. Sprawdzaj koszt zapytań i zapisów dla pracy powtarzanej przez populację. SQLite jest domyślne lokalnie, PostgreSQL sprawdza współbieżność.</li>
-<li>Zacznij od najmniejszego reprezentatywnego testu, potem rozszerz do ryzyka zmiany. Balans sprawdzaj na kilku buildach, frakcjach i niezależnych ziarnach. Oddziel w wynikach przygotowane postacie, grę od zera, wirtualne timery i próbę przeglądarkową. Dłuższe polecenia i regenerację dokumentacji podaje <a href="#doc-contributing">CONTRIBUTING.md</a>.</li>
-<li>Publikuj jedynie syntetyczne dane i oczyszczone raporty. Pliki <code>.env*</code> z rzeczywistą konfiguracją, <code>.admin-access.json</code>, bazy, kopie, dumpy, archiwa telemetrii i prywatne logi zostają poza kodem, zrzutami i kontekstem AI. Używaj <code>.env.production.example</code> i testowych ścieżek. Katalog <code>work/</code> jest lokalny. Prawa do zasobów sprawdzaj przed dodaniem ich do publicznego repo. <a href="#doc-licensing">Licencja i źródła</a>.</li>
-<li>Po każdym scaleniu pobierz aktualny <code>origin/main</code>, sprawdź otwarte PR-y i <code>git worktree list</code>. Usuń zbędną gałąź zdalną tylko wtedy, gdy jej bieżący commit jest przodkiem <code>origin/main</code> i gałąź nie jest używana w otwartym PR-ze ani checkoutcie. Chroń gałęzie domyślne, chronione i zawierające unikalną pracę. Po <code>git fetch --prune origin</code> usuń też scalone lokalne gałęzie robocze przez <code>git branch -d</code>. Gdy squash lub rebase zmienił identyfikatory commitów, potwierdź przeniesienie zmian przed usunięciem gałęzi.</li>
+<li><strong>Git i zakres</strong>: Sprawdź <code>git status</code>, aktualny <code>origin/main</code> i odpowiednie issue. Pracuj na osobnej gałęzi (<code>codex/...</code> lub wskazanej). Zachowaj zastane zmiany użytkownika. Stosuj szablony <code>.github/</code> również w CLI/API. Oceń CI dla dokładnej rewizji przed scaleniem. <a href="https://github.com/Yorick0499/ore-and-empire/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Zgłaszanie podatności</a>.</li>
+<li><strong>Wspólne serwisy i współbieżność</strong>: Zwykłe akcje gracza i bota prowadź przez te same serwisy. Zachowaj izolację regionów, bramki osobiste i globalne, księgę <code>economic_ledger</code>, idempotencję, blokady (<code>transaction.atomic</code>, <code>select_for_update</code>, SQLite <code>IMMEDIATE</code>) oraz zgodność starych zapisów. Bot wykonuje jedną akcję lub odpoczywa; pilnuj kosztu zapytań w pętli populacji.</li>
+<li><strong>Minimalna drabina weryfikacji</strong>: Zaczynaj od <code>python3 .agents/scripts/preflight.py diff</code> i najmniejszego reprezentatywnego testu (<code>python manage.py test characters.&lt;moduł&gt; --noinput</code>), dopiero potem rozszerzaj do ryzyka zmiany (<code>validate_content</code>, <code>test --noinput</code>, symulacje w osobnych bazach z nową ścieżką <code>--report</code>). W raportach zbieraj liczniki i próbki błędów. Pełne polecenia: <a href="#doc-contributing">CONTRIBUTING.md</a>.</li>
+<li><strong>Pułapki CI dokumentacji</strong>: Zmiana katalogów/seederów wymaga <code>python scripts/build_content_reference.py --check</code>. Zmiana <code>AGENTS.md</code>, <code>README.md</code>, <code>CONTRIBUTING.md</code>, <code>LICENSING.md</code>, dowolnego <code>docs/*.md</code>, <code>docs/reports/*.json</code> lub dodanie komendy w <code>characters/management/commands/</code> wymaga zgodności z <code>docs/public/manifest.json</code> i regeneracji przez <code>python scripts/build_public_docs.py</code> (z <code>requirements-docs.txt</code>).</li>
+<li><strong>Prywatność i licencje</strong>: Publikuj wyłącznie syntetyczne dane i oczyszczone raporty. Pliki <code>.env*</code> (poza <code>.env.production.example</code>), <code>.admin-access.json</code>, <code>*.sqlite3*</code>, <code>backups/</code>, <code>telemetry-archives/</code>, <code>*.pgdump</code> i prywatne logi nigdy nie trafiają do kodu, kontekstu AI ani zrzutów. Katalog <code>work/</code> jest lokalny. Prawa zasobów sprawdzaj przed dodaniem: <a href="#doc-licensing">LICENSING.md</a>.</li>
+<li><strong>Sprzątanie po scaleniu</strong>: Po merge pobierz <code>git fetch --prune origin</code>, sprawdź otwarte PR-y i <code>git worktree list</code>. Usuwaj zdalną gałąź wyłącznie, gdy jej commit jest przodkiem <code>origin/main</code> (albo zmiany po squash/rebase są potwierdzone), nie ma otwartego PR-a ani aktywnego checkoutu i nie jest gałęzią chronioną. Scalone gałęzie lokalne usuwaj przez <code>git branch -d</code>.</li>
 </ol></article><article id="doc-characters-and-worlds" class="chapter" data-doc-section tabindex="-1"><div class="chapter-meta"><span>Postać i przygoda</span><span>docs/CHARACTERS_AND_WORLDS.md</span><a href="https://github.com/Yorick0499/ore-and-empire/blob/main/docs/CHARACTERS_AND_WORLDS.md" target="_blank" rel="noopener noreferrer">Źródło Markdown ↗</a></div><h2 id="doc-characters-and-worlds--konto-postacie-i-poaczenie-swiatow">Konto, postacie i połączenie światów</h2>
 <p>Bieżące zasady konta i postaci. <a href="#doc-game-guide">Poradnik</a> · <a href="#doc-camp-guilds">Sukcesja</a> · <a href="#doc-camps">Rangi</a>.</p>
 <h3 id="doc-characters-and-worlds--konto-i-piec-slotow">Konto i pięć slotów</h3>
@@ -870,11 +913,15 @@ python play.py --port 8001
 </tr>
 <tr>
 <td>Parametry</td>
-<td>602 pozycje z jednoznacznymi faktami liczbowymi/efektami; 167 wzorów obsługiwanych przez zwykłego kupca, z bramkami</td>
+<td>810 pozycji z jednoznacznymi faktami liczbowymi/efektami (paczka NK v2); 192 wzory obsługiwane przez zwykłego kupca, z bramkami</td>
 </tr>
 <tr>
 <td>Ilustracje przedmiotów</td>
-<td>866 przypisań źródłowych (wyjątki zachowane w rejestrze przeglądu); 11 archiwalnych wariantów ma jawne ilustracje kategorii</td>
+<td>869 przypisań źródłowych (6 przejrzanych wyjątków w rejestrze przeglądu); 8 archiwalnych wariantów ma jawne ilustracje kategorii</td>
+</tr>
+<tr>
+<td>Opisy przedmiotów</td>
+<td>877 autorskich polskich opisów kart katalogu i kupca opartych wyłącznie na zweryfikowanych faktach, bez kopiowania prozy wiki</td>
 </tr>
 <tr>
 <td>Wyprawy</td>
@@ -903,7 +950,7 @@ python play.py --port 8001
 <p>Po upływie 48 godzin od globalnego połączenia możesz otworzyć portal. Zadanie „Droga za portal” wymaga poziomu 10 i drugiej rangi własnej gildii. Pierwsze zlecenia NK zaczynają się od 25: zwiad, dostawy, Poszukiwacze i tablice; ścieżka Jarkendaru prowadzi do Kruka. Odbudowa ochrony i cztery smoki otwierają przygotowanie statku. Nowy kontrakt rejsu wymaga trzeciej rangi własnej gildii. Po jego wykonaniu dostępne są Irdorath, Feodaron, Archol i Smok Ożywieniec. Lokacje sprawdzają poziom, region, portal i odpowiednie odebrane zadanie. Osobisty finał nie resetuje świata ani nie powtarza globalnego połączenia. Dostęp nie zależy od premium.</p>
 <p>Źródłowe ceny w złocie i liczby oryginału są oddzielone od cen w rudzie oraz balansu przeglądarkowego. Oryginalne tożsamości NK działają dopiero po Barierze; pancerze frakcyjne dodatkowo wymagają właściwego członkostwa/rangi. Nowe wzory nie przejmują istniejących egzemplarzy o tej samej nazwie. Przedmioty z nieobsługiwanymi efektami pozostają referencyjne, poza zwykłym handlem i pulą łupu.</p>
 <h3 id="doc-gothic-ii-content--instalacja-i-odtwarzanie-danych">Instalacja i odtwarzanie danych</h3>
-<p>Jedną ze zmian wprowadzanych przez <code>python manage.py migrate</code> jest 0052: dopisanie kategorii pasa i rozszerzenie ograniczenia slotów, bez usuwania dorobku. Następnie <code>python manage.py seed_khorinis</code>; zwykły launcher robi to dla otwartego Khorinis. Seeder dodaje brakujące definicje, nie nadpisuje zmian operatora ani przyjętych snapshotów zadań. Paczka NKv 1 jest niezależna od G1.</p>
+<p>Jedną ze zmian wprowadzanych przez <code>python manage.py migrate</code> jest 0052: dopisanie kategorii pasa i rozszerzenie ograniczenia slotów, bez usuwania dorobku. Następnie <code>python manage.py seed_khorinis</code>; zwykły launcher robi to dla otwartego Khorinis. Seeder dodaje brakujące definicje i aktualizuje nietknięte wpisy v1 do paczki NK v2 (z zachowaniem zmian operatora i przyjętych snapshotów zadań). Paczka NK v2 jest niezależna od G1.</p>
 <p>Powtarzalna integracja używa publicznego API MediaWiki wyłącznie podczas prac nad danymi:</p>
 <pre><code class="language-sh">python scripts/cache_gothic2_sources.py --cache /tmp/ore32-source --images
 python scripts/build_gothic2_catalog.py --cache /tmp/ore32-source
@@ -914,6 +961,8 @@ python scripts/build_gothic2_catalog.py --cache /tmp/ore32-source
 <p>Oddzielne przypadki sprawdzają płatne wyposażenie maga Ognia, maga Wody i łucznika oraz pięć przygotowanych frakcji botów. Szybkie kontrakty są w <code>simulate_release --suite quick</code>, przejścia w <code>campaign</code>, tempo w <code>pacing</code>; nie trzeba uruchamiać całego audytu przy każdej zmianie.</p>
 <h2 id="doc-gothic-ii-content--32-obejmuje-odozone-efekty-specjalne-trwae-mikstury-przyzwania-przemiany-teleporty-komplety-ozdob-i-oryginalne-interakcje-npc-128-jest-ukonczone-macierz-rozszerzona-po-wydaniu-obejmuje-jedenascie-organicznych-drog-z-roznymi-buildami-i-frakcjami-do-rangi-8-finau-nk-i-pierwszych-regionalnych-wart-dugoterminowa-gospodarka-i-ocena-satysfakcji-pozostaja-w-backlogu-9-poradnik-i-metoda-weryfikacja-25-xi">32 obejmuje odłożone efekty specjalne, trwałe mikstury, przyzwania, przemiany, teleporty, komplety ozdób i oryginalne interakcje NPC. #128 jest ukończone. Macierz rozszerzona po wydaniu obejmuje jedenaście organicznych dróg z różnymi buildami i frakcjami do rangi 8, finału NK i pierwszych regionalnych wart. Długoterminowa gospodarka i ocena satysfakcji pozostają w backlogu #9. <a href="#doc-build-playthroughs">Poradnik i metoda</a> · <a href="#doc-solo-playtest--weryfikacja-25-xi">Weryfikacja 25 XI</a>.</h2>
 <p>Końcowa krótka próba 250 botów (125+125), połączenie i sesje: 126 żądań HTTP, 0 błędów HTTP/decyzji, szczyt 75,53 MiB RAM, p95 HTTP155,87 ms, CPU39,85% jednego rdzenia. To pomiar lokalny przez 20 s po rozgrzaniu, nie gwarancja hostingu ani wynik wielodniowej gospodarki.</p>
+<h3 id="doc-gothic-ii-content--uzupenienie-paczki-nk-v2-grudzien-2026">Uzupełnienie paczki NK v2 — grudzień 2026</h3>
+<p>Rozszerzenie parsera <code>gothic2_sources.py</code> o jednoznaczne rozpoznawanie zakładek <code>Podnazwa</code> (<code>GII:NK</code> / <code>Gothic II</code>), szablonów <code>Trofeum</code>/<code>Księga</code>/<code>Przepis</code>, zakresów kodów oraz 10 przejrzanych wariantów wielotypowych w <code>gothic2-reviewed-variants.json</code> podniosło liczbę zweryfikowanych faktów z <strong>602 do 810 / 877</strong>, a liczbę aktywnych wzorów kupca ze <strong>167 do 192</strong> (+25 klasycznych broni i pierścieni NK: m.in. <em>Miecz paladyna</em>, <em>Długi miecz</em>, <em>Inkwizytor</em>, <em>Kruczy dziób</em>, <em>Łuk dębowy</em>, <em>Kusza myśliwska</em>, <em>Pierścień zręczności</em>, <em>Pierścień żywotności</em>, <em>Pierścień gwiezdnej mocy</em>, <em>Pierścień wiecznych zwycięstw</em>, <em>Pierścień nietykalności</em>). Wszystkie 877 wpisów otrzymało autorskie polskie opisy w <code>characters/gothic2_descriptions.py</code>, a 3 warianty przedmiotów fabularnych (<em>Złoty talerz</em> i dwa fragmenty <em>Ozdobnego pierścienia</em>) zostały przeniesione z kategorii zastępczej do <code>reviewed-source-art</code> (łącznie <strong>869 / 877</strong> dopasowań źródłowych, <strong>8</strong> archiwalnych wariantów bez osobnej strony lub modelu G2NK). Istniejące zapisy v1 aktualizują się bezpiecznie przez <code>gothic2-items-v1-reference.json</code> bez nadpisywania edycji operatora.</p>
 <h3 id="doc-gothic-ii-content--uzupenienie-assetow-12-xi-2026">Uzupełnienie assetów — 12 XI 2026</h3>
 <p><a href="#report-gothic2-nk-assets-2026-11-12">Raport grafiki</a>. Osobny importer ilustracji uwzględnia trofea, księgi, zakresy kodów kluczy, warianty czarów i niejednoznaczne liczby w infoboksach. Nie zmienia paczki statystyk, cen, dostępności ani zapisanych egzemplarzy. Wszystkie 167 wzorów kupca NK mają lokalną grafikę dopasowaną do źródła. Łącznie 866 z 877 tożsamości ma takie dopasowanie; liczba nie oznacza tylu unikalnych modeli. Rewizje i dobór są w <code>gothic2-art-supplement.json</code>, trzy przejrzane wyjątki w <code>gothic2-art-review.json</code>.</p>
 <p>Pozostałych 11 pozycji to archiwalne warianty talerza/ornamentu, skrzyni, ksiąg i listów bez jednoznacznego osobnego wizerunku w przypiętym źródle. Dostają adekwatny model kategorii zamiast amuletu; podpis nadal informuje o zastępstwie. Nie udajemy potwierdzenia ich statystyk ani funkcji.</p>
@@ -10277,7 +10326,7 @@ i uruchom walidację. W czasie gry obrazy są serwowane lokalnie. <a href="#doc-
 <p>Aktualny rejestr grafik i źródeł. Priorytet obecnej biblioteki to <strong>broń/przedmioty, lokacje, moby i bossowie</strong>. Portrety NPC i ilustracje scen questowych są odłożone. Wszystkie używane obrazy są lokalne; gra i CI nie wymagają połączenia z Gothicpedią.</p>
 <h3 id="doc-assets--manifest-i-zroda">Manifest i źródła</h3>
 <p><code>characters/static/characters/gothicpedia.json</code> zapisuje grę, typ, plik lokalny, stronę i rewizję źródła, oryginalny URL, MIME, wymiary, SHA-256 i informacje o prawach. Powtarzające się modele współdzielą pliki. Liczba przypisań nie jest liczbą unikalnych obrazów. Źródła widać na kartach i <code>/zrodla/</code>.</p>
-<p>G1 ma 522 tożsamości przedmiotów z lokalną ilustracją, w tym jawne modele kategorii dla wpisów technicznych. Dane NK mają 877 tożsamości: 866 dopasowań źródłowych i 11 archiwalnych wariantów z oznaczoną ilustracją kategorii. Wszystkie 167 aktywnych wzorów kupca NK i 85 kodów istot ma lokalną grafikę; referencyjne przyzwania nie stają się przez to działającym czarem. Aktualne liczby całego manifestu ustala <code>validate_content</code>, nie dawne 632/670 wpisów z etapówG1/Khorinis.</p>
+<p>G1 ma 522 tożsamości przedmiotów z lokalną ilustracją, w tym jawne modele kategorii dla wpisów technicznych. Dane NK (paczka v2) mają 877 tożsamości: 869 dopasowań źródłowych i 8 archiwalnych wariantów z oznaczoną ilustracją kategorii. Wszystkie 192 aktywne wzory kupca NK i 85 kodów istot mają lokalną grafikę; referencyjne przyzwania nie stają się przez to działającym czarem. Aktualne liczby całego manifestu ustala <code>validate_content</code>, nie dawne 632/670 wpisów z etapów G1/Khorinis.</p>
 <p>Lokacje i bossowie są objęte walidacją użytych kluczy, nie tylko listą kodów źródłowych. <code>gothic2-location-art.json</code> wskazuje zdjęcia terenów, m.in. portalu, kopalni, bagna, Esmeraldy i krypty Inubisa. Gdy brak osobnego modelu odmiany/gatunek jest wspólny, podpis ujawnia zastępstwo. <a href="#doc-gothic-ii-content">Szczegóły NK i wyjątki</a>.</p>
 <h3 id="doc-assets--font-i-motyw">Font i motyw</h3>
 <p>Sylwetka w profilu mieszkańca to wygenerowana ilustracja postaci w <code>art/profile-adventurer.webp</code>. Odznaki korzystają z oryginalnych grafik wygenerowanych do profilu w <code>art/resident-badges.webp</code> i <code>art/resident-chapter-badges.webp</code>. Karty założonych przedmiotów korzystają z istniejących ilustracji z manifestu.</p>
@@ -10773,7 +10822,7 @@ ORE_PROBE_REPORT=&quot;$ore_equipment_report&quot; python manage.py test charact
 </tr>
 <tr>
 <td>NK i grafiki</td>
-<td>#32 częściowo: 877 tożsamości, 167 wzorów kupca, 67 populacji, 8 nowych bossów i 15 kontraktów do Irdorath; aktywne przedmioty/tereny/moby/bossowie z lokalnymi obrazami; <a href="#doc-gothic-ii-content">dokładny zakres</a></td>
+<td>#32 częściowo (paczka NK v2): 877 tożsamości (810 zweryfikowanych, 877 autorskich opisów), 192 wzory kupca, 869 dopasowań grafik przedmiotów, 67 populacji, 8 nowych bossów i 15 kontraktów do Irdorath; aktywne przedmioty/tereny/moby/bossowie z lokalnymi obrazami; <a href="#doc-gothic-ii-content">dokładny zakres</a></td>
 </tr>
 <tr>
 <td>Endgame</td>

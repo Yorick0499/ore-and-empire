@@ -101,9 +101,16 @@ def templates(text,extra_names=()):
         elif stack:
             start=stack.pop();body=text[start+2:match.start()]
             name=re.split(r'[|\n]',body,1)[0].strip().lower()
-            if name in {'broń','pancerz','przedmiot','potwór','bestia','npc','czar','napój','roślina','żywność','dokument','postać','lokacja','region','jedzenie'} | set(extra_names):
+            if name in {'broń','pancerz','przedmiot','potwór','bestia','npc','czar','napój','roślina','żywność','dokument','postać','lokacja','region','jedzenie','trofeum','księga','przepis'} | set(extra_names):
                 fields={m.group(1).strip():m.group(2).strip() for m in re.finditer(r'^[ \t]*\|[ \t]*([^=|\n]+?)[ \t]*=[ \t]*(.*?)(?=^[ \t]*\||\Z)',body,re.M|re.S)}
                 yield name,fields
+
+
+def code_matches(value,code):
+    if re.search(r'(?<![A-Za-z0-9_])'+re.escape(code)+r'(?![A-Za-z0-9_])',value,re.I):return True
+    for prefix,start,end in re.findall(r'([A-Za-z0-9_]+_)(\d+)-(\d+)',value):
+        if 0<=int(start)<=int(end)<=100 and code.lower() in {prefix.lower()+str(n).zfill(len(start)) for n in range(int(start),int(end)+1)}:return True
+    return False
 
 
 def plain(value):
@@ -112,11 +119,34 @@ def plain(value):
     return ' '.join(value.split())
 
 
+def _tabber_infobox(all_templates,code):
+    by_pod={}
+    for _,fields in all_templates:
+        pod=plain(fields.get('Podnazwa',''))
+        if ',' in pod:by_pod.setdefault(pod,[]).append(fields)
+    for pod,group in by_pod.items():
+        labels=[part.strip() for part in pod.split(',') if part.strip()]
+        if len(labels)!=len(group):continue
+        nk_idx=[i for i,lbl in enumerate(labels) if re.fullmatch(r'(?:GII:\s*NK|Gothic II:\s*Noc Kruka|Noc Kruka|G2:\s*NK|G2NK)',lbl,re.I)]
+        if len(nk_idx)==1:
+            chosen=group[nk_idx[0]]
+            if code_matches(chosen.get('Kod',''),code):return chosen
+        elif not nk_idx:
+            g2_idx=[i for i,lbl in enumerate(labels) if re.fullmatch(r'(?:Gothic II|GII|G2)',lbl,re.I)]
+            if len(g2_idx)==1:
+                chosen=group[g2_idx[0]]
+                if code_matches(chosen.get('Kod',''),code):return chosen
+    return None
+
+
 def infobox_for(text,code):
+    all_templates=list(templates(text))
+    tabbed=_tabber_infobox(all_templates,code)
+    if tabbed is not None:return tabbed
     candidates=[]
-    for kind,fields in templates(text):
+    for kind,fields in all_templates:
         codes=fields.get('Kod','')
-        if not re.search(r'(?<![A-Za-z0-9_])'+re.escape(code)+r'(?![A-Za-z0-9_])',codes,re.I):continue
+        if not code_matches(codes,code):continue
         scope=' '.join(fields.get(k,'') for k in ('Podpis obrazu','Występowanie','Gra'))
         caption=fields.get('Podpis obrazu','')
         if 'Gothic' in caption and 'Gothic II' not in caption:continue
@@ -151,30 +181,50 @@ def scalar_bonuses(value):
     return result if not remainder else {}
 
 
+CIRCLE_WORDS={'pierwszy':1,'drugi':2,'trzeci':3,'czwarty':4,'piąty':5,'szósty':6,'i':1,'ii':2,'iii':3,'iv':4,'v':5,'vi':6}
+
+
 def numeric_stats(fields,kind=None):
     """Strict scalar facts only. Conditional sets/effects remain unsupported."""
     result={}
     def number(value):
         values=re.findall(r'(?<![\w])-?\d+',plain(value))
         return int(values[-1]) if len(values)==1 else None
-    value=fields.get('Wartość kupna','');prices=list(re.finditer(r'\{\{Wartość\|[^|]+\|(\d+)\}\}',value,re.I))
-    if len(prices)==1:result['value']=int(prices[0].group(1))
-    elif kind in {'rune','scroll'}:
+    value=fields.get('Wartość kupna','');plain_value=plain(value)
+    multi_variant=bool(re.search(r'typ pierwszy|typ drugi',plain_value,re.I))
+    prices=list(re.finditer(r'\{\{Wartość\|[^|]+\|(\d+)\}\}',value,re.I))
+    if len(prices)==1 and not multi_variant:result['value']=int(prices[0].group(1))
+    elif kind in {'rune','scroll'} and prices:
         role='runa' if kind=='rune' else 'zwój'
         for index,price in enumerate(prices):
             suffix=value[price.end():prices[index+1].start() if index+1<len(prices) else len(value)]
             if role in plain(suffix).lower():result['value']=int(price.group(1));break
+    elif not prices and not multi_variant:
+        gold=re.fullmatch(r'(\d+)\s+(?:sztuk\s+)?złota\.?',plain_value,re.I)
+        if gold:result['value']=int(gold.group(1))
     damage=number(fields.get('Obrażenia',''))
     if damage is not None and damage>=0:result['damage']=damage
     requirement=plain(fields.get('Wymagane atrybuty',fields.get('Wymagania','')))
-    for word,key in [('Siła','required_strength'),('Zręczność','required_dexterity')]:
-        match=re.search(word+r'\s*:?\s*(\d+)',requirement,re.I)
-        if match:result[key]=int(match.group(1))
+    if not re.search(r'typ pierwszy|typ drugi',requirement,re.I):
+        for word,key in [('Siła','required_strength'),('Zręczność','required_dexterity')]:
+            matches=re.findall(word+r'\s*:?\s*(\d+)',requirement,re.I)
+            if len(matches)==1:result[key]=int(matches[0])
     protection=plain(fields.get('Ochrona',''))
     if not re.search(r'zestaw|sam amulet|pierścień|wraz',protection,re.I):
         for word,key in [('Broń','weapon_prot'),('Pociski','arrow_prot'),('Ogień','fire_prot'),('Magia','magic_prot')]:
             match=re.search(word+r'\s*:\s*(\d+)',protection,re.I)
             if match:result[key]=int(match.group(1))
+    if kind in {'rune','scroll'}:
+        circle_text=plain(fields.get('Krąg','')).lower()
+        for word,num in CIRCLE_WORDS.items():
+            if re.search(r'\b'+re.escape(word)+r'\b',circle_text):result['source_circle']=num;break
+        mana_text=plain(fields.get('Wymagana mana',''))
+        role='runa' if kind=='rune' else 'zwój'
+        role_mana=re.search(r'(\d+)\s*\([^)]*'+role+r'[^)]*\)',mana_text,re.I)
+        if role_mana:result['source_mana_cost']=int(role_mana.group(1))
+        else:
+            single_mana=number(mana_text)
+            if single_mana is not None and single_mana>0:result['source_mana_cost']=single_mana
     result.update(scalar_bonuses(fields.get('Dodatkowe','')))
     return result
 
@@ -186,9 +236,10 @@ def index_digest(rows):
 
 def reviewed_infobox(text,code,review,revision):
     if review['source_revision']!=revision:raise ValueError('Reviewed NK source revision changed: '+code)
+    target_code=review.get('source_code',code)
     candidates=[]
     for _,fields in templates(text):
-        if not re.search(r'(?<![A-Za-z0-9_])'+re.escape(code)+r'(?![A-Za-z0-9_])',fields.get('Kod',''),re.I):continue
+        if not code_matches(fields.get('Kod',''),target_code):continue
         if all(plain(fields.get(k,''))==v for k,v in review['match'].items()):candidates.append(fields)
     if len(candidates)!=1:raise ValueError('Reviewed NK infobox does not match exactly once: '+code)
     return candidates[0]

@@ -11,7 +11,7 @@ Przegląd **27 listopada 2026**. Baza `03cfca7`, migracja 0063, polityka baselin
 | Globalny Śniący i połączenie | Wyścig wspólnot, pieczęcie 3 kont, świeża kopia/odtworzenie i jedna aktywacja, wspólny rynek/ranking/podróże; #120/#31/#35 wdrożone |
 | Sukcesja | 4 rangi podstawowe, 6 następczych frakcji, Zakon Mroku po Bractwie i 4 dalsze awanse z odrębnymi próbami i dostępem do dodatkowej zawartości; [rangi](CAMPS.md), [wspólnoty](CAMP_GUILDS.md) |
 | Jarkendar | #33 ukończone: publiczny portal co najmniej 48 godzin po Barierze, od poziomu 10 i drugiej rangi oraz 8 przydziałów; [region](JARKENDAR.md) |
-| NK i grafiki | #32 częściowo: 877 tożsamości, 167 wzorów kupca, 67 populacji, 8 nowych bossów i 15 kontraktów do Irdorath; aktywne przedmioty/tereny/moby/bossowie z lokalnymi obrazami; [dokładny zakres](GOTHIC_II_CONTENT.md) |
+| NK i grafiki | #32 częściowo (paczka NK v2): 877 tożsamości (810 zweryfikowanych, 877 autorskich opisów), 192 wzory kupca, 869 dopasowań grafik przedmiotów, 67 populacji, 8 nowych bossów i 15 kontraktów do Irdorath; aktywne przedmioty/tereny/moby/bossowie z lokalnymi obrazami; [dokładny zakres](GOTHIC_II_CONTENT.md) |
 | Endgame | #136 ukończone: 4×100 regionalnych stopni i tygodniowy cel, z zachowaniem starych 100 wart; [reguły](REGIONAL_ENDGAME.md) |
 | Grywalność buildów | #128 ukończone: 11 dróg od 0 przez 4→8 rang, NK i pierwsze regionalne warty; rzeczywista Bariera osobno; [dowody](BUILD_PLAYTHROUGHS.md) |
 | Żywy świat | #137 ukończone w #141: 7 nazwanych odsłon, 4 regionalne pule, 2 okna/krainę/dobę, 6 świąt, ograniczone premie; [kalendarz](WORLD_UPDATES.md) |

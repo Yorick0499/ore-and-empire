@@ -20,6 +20,62 @@
       "source_revision": 562302,
       "section": "Gothic II: Noc Kruka",
       "match": {"Obrażenia": "500"}
+    },
+    "itru_waterfist": {
+      "source_revision": 528988,
+      "section": "Gothic II: Noc Kruka",
+      "match": {"Krąg": "Czwarty", "Obrażenia": "125"}
+    },
+    "itsc_waterfist": {
+      "source_revision": 528988,
+      "section": "Gothic II: Noc Kruka",
+      "match": {"Krąg": "Czwarty", "Obrażenia": "125"}
+    },
+    "itru_whirlwind": {
+      "source_revision": 565079,
+      "section": "Gothic II: Noc Kruka",
+      "match": {"Krąg": "Drugi", "Obrażenia": "60"}
+    },
+    "itsc_whirlwind": {
+      "source_revision": 565079,
+      "section": "Gothic II: Noc Kruka",
+      "match": {"Krąg": "Drugi", "Obrażenia": "60"}
+    },
+    "itsc_geyser": {
+      "source_revision": 528984,
+      "source_code": "itru_Geyser",
+      "section": "Gothic II: Noc Kruka",
+      "match": {"Krąg": "Trzeci", "Obrażenia": "150"}
+    },
+    "irar_orebaron_addon": {
+      "source_revision": 554431,
+      "source_code": "ItAr_OreBaron_Addon",
+      "section": "Gothic II: Noc Kruka",
+      "match": {"Ochrona": "Broń: 70, Pociski: 70"}
+    },
+    "itri_str_01": {
+      "source_revision": 575391,
+      "section": "Gothic II: Noc Kruka (typ pierwszy)",
+      "match": {"Dodatkowe": "Typ pierwszy:, +3 do siły, Typ drugi:, +4 do siły oraz zręczności"},
+      "stats": {"value": 300, "strength_bonus": 3}
+    },
+    "itri_dex_strg_01": {
+      "source_revision": 575391,
+      "section": "Gothic II: Noc Kruka (typ drugi)",
+      "match": {"Dodatkowe": "Typ pierwszy:, +3 do siły, Typ drugi:, +4 do siły oraz zręczności"},
+      "stats": {"value": 800, "strength_bonus": 4, "dexterity_bonus": 4}
+    },
+    "itrw_mil_crossbow": {
+      "source_revision": 581068,
+      "section": "Gothic II: Noc Kruka (typ pierwszy)",
+      "match": {"Obrażenia": "45 (typ pierwszy), 90 (typ drugi)"},
+      "stats": {"value": 200, "damage": 45, "required_strength": 30}
+    },
+    "itrw_crossbow_m_01": {
+      "source_revision": 581068,
+      "section": "Gothic II: Noc Kruka (typ drugi)",
+      "match": {"Obrażenia": "45 (typ pierwszy), 90 (typ drugi)"},
+      "stats": {"value": 1200, "damage": 90, "required_strength": 60}
     }
   }
 }

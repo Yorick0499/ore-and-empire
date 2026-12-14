@@ -63,8 +63,35 @@ class SourceParserTests(SimpleTestCase):
         from .gothic_assets import MANIFEST_PATH
         assets=json.loads(MANIFEST_PATH.read_bytes())
         self.assertTrue(all(i['art_key'] in assets for i in pack['items']))
-        self.assertEqual(sum(assets[i['art_key']].get('mapping')=='code-matched-infobox' for i in pack['items']),598)
-        self.assertEqual(sum(i['merchant'] for i in pack['items']),167)
+        self.assertEqual(sum(assets[i['art_key']].get('mapping')=='code-matched-infobox' for i in pack['items']),818)
+        self.assertEqual(sum(i['original_stats']['verified'] for i in pack['items']),810)
+        self.assertEqual(sum(i['merchant'] for i in pack['items']),192)
+        self.assertTrue(all(isinstance(i['original_stats'].get('browser_description'),str) and 10<=len(i['original_stats']['browser_description'])<=280 for i in pack['items']))
+
+    def test_podnazwa_tabber_code_ranges_and_multi_variant_guards(self):
+        text='''{{Broń
+ |Podnazwa = Gothic II,GII:NK
+ |Kod = ItMw_Tab_Test
+ |Obrażenia = 30
+ |Wymagane atrybuty = [[Siła]]: 30
+ |Wartość kupna = {{Wartość|złoto|30}}
+}}
+{{Broń
+ |Podnazwa = Gothic II,GII:NK
+ |Kod = ItMw_Tab_Test
+ |Obrażenia = 60
+ |Wymagane atrybuty = [[Siła]]: 60
+ |Wartość kupna = {{Wartość|złoto|600}}
+}}'''
+        self.assertEqual(numeric_stats(infobox_for(text,'ItMw_Tab_Test')),{'value':600,'damage':60,'required_strength':60})
+        multi={'Obrażenia':'45 (typ pierwszy), 90 (typ drugi)','Wymagane atrybuty':'Siła: 30 (typ pierwszy), Siła: 60 (typ drugi)','Wartość kupna':'{{Wartość|złoto|200}} (typ pierwszy), 1200 sztuk złota (typ drugi)'}
+        self.assertEqual(numeric_stats(multi),{})
+        trophy='''{{Trofeum
+ |Występowanie = [[Gothic II: Noc Kruka]]
+ |Kod = ItAt_TestClaw_01-03
+ |Wartość kupna = 75 złota
+}}'''
+        self.assertEqual(numeric_stats(infobox_for(trophy,'ItAt_TestClaw_02')),{'value':75})
 
 class NkInstallationTests(TestCase):
     def setUp(self):self.c,self.i,self.race=fixture()
@@ -127,9 +154,27 @@ class NkInstallationTests(TestCase):
             with self.subTest(portal=portal), patch('characters.jarkendar.unlocked', return_value=portal):
                 self.assertCountEqual(visible_stock(mage, stock), [row for row in rows if gear_allowed(mage, row)])
 
+    def test_v1_to_v2_upgrade_activates_untouched_items_and_preserves_operator_edits(self):
+        v1_path = PACK_PATH.parent / 'gothic2-items-v1-reference.json'
+        install_catalog(v1_path.read_bytes())
+        paladin = ItemBluePrint.objects.get(catalog_key='g2nk-itmw_1h_pal_sword')
+        self.assertFalse(paladin.merchant)
+        edited = ItemBluePrint.objects.get(catalog_key='g2nk-itmw_1h_sld_sword')
+        edited.base_value = 777
+        edited.save()
+        pack, created = self.install()
+        self.assertEqual((pack.version, created), (2, 0))
+        paladin.refresh_from_db()
+        edited.refresh_from_db()
+        self.assertTrue(paladin.merchant)
+        self.assertEqual((paladin.damage, paladin.required_strength), (60, 60))
+        self.assertTrue(paladin.catalog_description)
+        self.assertEqual(edited.base_value, 777)
+
     def test_catalogs_show_source_and_gameplay_limits_and_are_paginated(self):
         self.install();p=person(self.i,'CITY_WATCH','K2_COMMANDER');self.client.force_login(p.user)
         response=self.client.get('/przedmioty/');self.assertContains(response,'877');self.assertLessEqual(len(response.context['items']),24)
+        self.assertContains(response,'item-description')
         for section,count in [('creatures',85),('npcs',352),('waypoints',35)]:
             response=self.client.get('/przedmioty/',{'section':section});self.assertEqual(response.status_code,200)
             self.assertEqual(response.context['rows'].paginator.count,count);self.assertLessEqual(len(response.context['rows']),24)

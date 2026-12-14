@@ -7,8 +7,9 @@ Zakres bieżącej paczki. Zakres integracji #32 pozostaje częściowy w stosunku
 | Zakres | Stan tego etapu |
 |---|---|
 | Katalog źródłowy | 877 tożsamości przedmiotów, 85 kodów stworzeń, 352 kodów NPC, 35 punktów podróży; stronicowany podgląd z odnośnikami |
-| Parametry | 602 pozycje z jednoznacznymi faktami liczbowymi/efektami; 167 wzorów obsługiwanych przez zwykłego kupca, z bramkami |
-| Ilustracje przedmiotów | 866 przypisań źródłowych (wyjątki zachowane w rejestrze przeglądu); 11 archiwalnych wariantów ma jawne ilustracje kategorii |
+| Parametry | 810 pozycji z jednoznacznymi faktami liczbowymi/efektami (paczka NK v2); 192 wzory obsługiwane przez zwykłego kupca, z bramkami |
+| Ilustracje przedmiotów | 869 przypisań źródłowych (6 przejrzanych wyjątków w rejestrze przeglądu); 8 archiwalnych wariantów ma jawne ilustracje kategorii |
+| Opisy przedmiotów | 877 autorskich polskich opisów kart katalogu i kupca opartych wyłącznie na zweryfikowanych faktach, bez kopiowania prozy wiki |
 | Wyprawy | 67 populacji polowań w 9 grupach, 8 nowych bossów; istniejący Feomathar pozostaje smokiem ognia |
 | Kampania | 15 nowych kontraktów mieszkańca, rozdziały 9–10, połączonych z 8 zadaniami pierwszej wyprawy Jarkendaru |
 | Ekwipunek | Broń, pancerze, zwykłe ozdoby, amunicja, osobny slot pasa i 6 zweryfikowanych połączeń pasa z pancerzem |
@@ -25,7 +26,7 @@ Po upływie 48 godzin od globalnego połączenia możesz otworzyć portal. Zadan
 
 ## Instalacja i odtwarzanie danych
 
-Jedną ze zmian wprowadzanych przez `python manage.py migrate` jest 0052: dopisanie kategorii pasa i rozszerzenie ograniczenia slotów, bez usuwania dorobku. Następnie `python manage.py seed_khorinis`; zwykły launcher robi to dla otwartego Khorinis. Seeder dodaje brakujące definicje, nie nadpisuje zmian operatora ani przyjętych snapshotów zadań. Paczka NKv 1 jest niezależna od G1.
+Jedną ze zmian wprowadzanych przez `python manage.py migrate` jest 0052: dopisanie kategorii pasa i rozszerzenie ograniczenia slotów, bez usuwania dorobku. Następnie `python manage.py seed_khorinis`; zwykły launcher robi to dla otwartego Khorinis. Seeder dodaje brakujące definicje i aktualizuje nietknięte wpisy v1 do paczki NK v2 (z zachowaniem zmian operatora i przyjętych snapshotów zadań). Paczka NK v2 jest niezależna od G1.
 
 Powtarzalna integracja używa publicznego API MediaWiki wyłącznie podczas prac nad danymi:
 
@@ -45,6 +46,10 @@ Oddzielne przypadki sprawdzają płatne wyposażenie maga Ognia, maga Wody i łu
 #32 obejmuje odłożone efekty specjalne, trwałe mikstury, przyzwania, przemiany, teleporty, komplety ozdób i oryginalne interakcje NPC. #128 jest ukończone. Macierz rozszerzona po wydaniu obejmuje jedenaście organicznych dróg z różnymi buildami i frakcjami do rangi 8, finału NK i pierwszych regionalnych wart. Długoterminowa gospodarka i ocena satysfakcji pozostają w backlogu #9. [Poradnik i metoda](BUILD_PLAYTHROUGHS.md) · [Weryfikacja 25 XI](SOLO_PLAYTEST.md#weryfikacja-25-xi).
 
 Końcowa krótka próba 250 botów (125+125), połączenie i sesje: 126 żądań HTTP, 0 błędów HTTP/decyzji, szczyt 75,53 MiB RAM, p95 HTTP155,87 ms, CPU39,85% jednego rdzenia. To pomiar lokalny przez 20 s po rozgrzaniu, nie gwarancja hostingu ani wynik wielodniowej gospodarki.
+
+## Uzupełnienie paczki NK v2 — grudzień 2026
+
+Rozszerzenie parsera `gothic2_sources.py` o jednoznaczne rozpoznawanie zakładek `Podnazwa` (`GII:NK` / `Gothic II`), szablonów `Trofeum`/`Księga`/`Przepis`, zakresów kodów oraz 10 przejrzanych wariantów wielotypowych w `gothic2-reviewed-variants.json` podniosło liczbę zweryfikowanych faktów z **602 do 810 / 877**, a liczbę aktywnych wzorów kupca ze **167 do 192** (+25 klasycznych broni i pierścieni NK: m.in. *Miecz paladyna*, *Długi miecz*, *Inkwizytor*, *Kruczy dziób*, *Łuk dębowy*, *Kusza myśliwska*, *Pierścień zręczności*, *Pierścień żywotności*, *Pierścień gwiezdnej mocy*, *Pierścień wiecznych zwycięstw*, *Pierścień nietykalności*). Wszystkie 877 wpisów otrzymało autorskie polskie opisy w `characters/gothic2_descriptions.py`, a 3 warianty przedmiotów fabularnych (*Złoty talerz* i dwa fragmenty *Ozdobnego pierścienia*) zostały przeniesione z kategorii zastępczej do `reviewed-source-art` (łącznie **869 / 877** dopasowań źródłowych, **8** archiwalnych wariantów bez osobnej strony lub modelu G2NK). Istniejące zapisy v1 aktualizują się bezpiecznie przez `gothic2-items-v1-reference.json` bez nadpisywania edycji operatora.
 
 ## Uzupełnienie assetów — 12 XI 2026
 

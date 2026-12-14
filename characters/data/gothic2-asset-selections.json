@@ -11,6 +11,12 @@
     "code": "EnterBanditCamp",
     "revision": 554165
   },
+  "item_g2nk_fakescroll": {
+    "page": "List",
+    "file": "List otwarty G2 ikona.png",
+    "code": "FakeScroll",
+    "revision": 589507
+  },
   "item_g2nk_fakescroll_addon": {
     "page": "Kawałek papieru",
     "file": "List otwarty G2 ikona.png",
@@ -40,6 +46,18 @@
     "file": "List otwarty G2 ikona.png",
     "code": "Hosh2",
     "revision": 553307
+  },
+  "item_g2nk_hosh4": {
+    "page": "Greg wrócił",
+    "file": "Księga 1 G2 ikona.png",
+    "code": "Hosh4",
+    "revision": 553992
+  },
+  "item_g2nk_irar_orebaron_addon": {
+    "page": "Zbroja magnata",
+    "file": "Zbroja Kruka G2NK ikona.png",
+    "code": "IrAr_OreBaron_Addon",
+    "revision": 554431
   },
   "item_g2nk_itam_addon_franco": {
     "page": "Amulet Franka",
@@ -106,6 +124,18 @@
     "file": "Amulet magii GII ikona.png",
     "code": "ItAm_Mana_01",
     "revision": 562793
+  },
+  "item_g2nk_itam_mana_angar_mis": {
+    "page": "Magiczny amulet Angara",
+    "file": "Amulet magii GII ikona.png",
+    "code": "ItAm_Mana_Angar_Mis",
+    "revision": 551063
+  },
+  "item_g2nk_itam_prot_blackeye_mis": {
+    "page": "Amulet przyzywania dusz",
+    "file": "Amulet oświecenia GII ikona.png",
+    "code": "ItAm_Prot_BlackEye_Mis",
+    "revision": 585368
   },
   "item_g2nk_itam_prot_edge_01": {
     "page": "Amulet pancerza",
@@ -190,6 +220,12 @@
     "file": "Zbroja Bloodwyna G2NK ikona.png",
     "code": "ItAr_Bloodwyn_Addon",
     "revision": 547972
+  },
+  "item_g2nk_itar_corangar": {
+    "page": "Pancerz Cor Angara",
+    "file": "Pancerz Cor Angara G2 ikona.png",
+    "code": "ItAr_CorAngar",
+    "revision": 546838
   },
   "item_g2nk_itar_dementor": {
     "page": "Mroczny płaszcz",
@@ -389,6 +425,12 @@
     "code": "ItAr_Sld_M",
     "revision": 562517
   },
+  "item_g2nk_itar_smith": {
+    "page": "Strój kowala",
+    "file": "Strój kowala G2 ikona.png",
+    "code": "ItAr_Smith",
+    "revision": 561072
+  },
   "item_g2nk_itar_thorus_addon": {
     "page": "Zbroja strażnika Kruka",
     "file": "Zbroja strażnika Kruka G2NK ikona.png",
@@ -437,17 +479,245 @@
     "code": "ItAr_Xardas",
     "revision": 577263
   },
+  "item_g2nk_itat_addon_bckopf": {
+    "page": "Głowa polnego pełzacza",
+    "file": "Głowa polnego pełzacza G2NK ikona.png",
+    "code": "ItAt_Addon_BCKopf",
+    "revision": 585263
+  },
+  "item_g2nk_itat_addon_keilerfur": {
+    "page": "Skóra dzika",
+    "file": "Skóra warga G2 ikona.png",
+    "code": "ItAt_Addon_KeilerFur",
+    "revision": 585313
+  },
+  "item_g2nk_itat_bugmandibles": {
+    "page": "Żuwaczki polnej bestii",
+    "file": "Żuwaczki polnej bestii G2 ikona.png",
+    "code": "ItAt_BugMandibles",
+    "revision": 585271
+  },
+  "item_g2nk_itat_claw": {
+    "page": "Pazury",
+    "file": "Pazury G2 ikona.png",
+    "code": "ItAt_Claw",
+    "revision": 585347
+  },
+  "item_g2nk_itat_clawleader": {
+    "page": "Pazury przywódcy stada",
+    "file": "Pazury G2 ikona.png",
+    "code": "ItAt_ClawLeader",
+    "revision": 585351
+  },
+  "item_g2nk_itat_crawlermandibles": {
+    "page": "Żuwaczki pełzacza",
+    "file": "Żuwaczki_pełzacza_(ikonka)_(G2).png",
+    "code": "ItAt_CrawlerMandibles",
+    "revision": 585362
+  },
+  "item_g2nk_itat_crawlerplate": {
+    "page": "Płytka z pancerza pełzacza",
+    "file": "Płytka z pancerza pełzacza G2 ikona.png",
+    "code": "ItAt_CrawlerPlate",
+    "revision": 585344
+  },
+  "item_g2nk_itat_demonheart": {
+    "page": "Serce demona",
+    "file": "Serce ognistego golema G2 ikona.png",
+    "code": "ItAt_Demonheart",
+    "revision": 585327
+  },
+  "item_g2nk_itat_dragonblood": {
+    "page": "Smocza krew",
+    "file": "Smocza krew (ikonka) (G2).png",
+    "code": "ItAt_DragonBlood",
+    "revision": 587353
+  },
   "item_g2nk_itat_dragonegg_mis": {
     "page": "Smocze jajo",
     "file": "Smocze jajo G2 ikona.png",
     "code": "ItAt_DragonEgg_Mis",
     "revision": 585657
   },
+  "item_g2nk_itat_dragonscale": {
+    "page": "Smocze łuski",
+    "file": "Smocze łuski G2 ikona.png",
+    "code": "ItAt_DragonScale",
+    "revision": 590830
+  },
+  "item_g2nk_itat_drgsnapperhorn": {
+    "page": "Róg smoczego zębacza",
+    "file": "Róg smoczego zębacza G2 ikona.png",
+    "code": "ItAt_DrgSnapperHorn",
+    "revision": 585330
+  },
+  "item_g2nk_itat_firedragonheart": {
+    "page": "Serce ognistego smoka",
+    "file": "Serce ognistego golema G2 ikona.png",
+    "code": "ItAt_FireDragonHeart",
+    "revision": 571226
+  },
+  "item_g2nk_itat_firegolemheart": {
+    "page": "Serce ognistego golema",
+    "file": "Serce ognistego golema G2 ikona.png",
+    "code": "ItAt_FireGolemHeart",
+    "revision": 585323
+  },
+  "item_g2nk_itat_goblinbone": {
+    "page": "Kość goblina",
+    "file": "Kość goblina G2 ikona.png",
+    "code": "ItAt_GoblinBone",
+    "revision": 585322
+  },
+  "item_g2nk_itat_icedragonheart": {
+    "page": "Serce lodowego smoka",
+    "file": "Ikona serce lodwego golema g2 (by Ossowski21).png",
+    "code": "ItAt_IceDragonHeart",
+    "revision": 553427
+  },
+  "item_g2nk_itat_icegolemheart": {
+    "page": "Serce lodowego golema",
+    "file": "Serce lodowego golema G2 ikona.png",
+    "code": "ItAt_IceGolemHeart",
+    "revision": 585361
+  },
+  "item_g2nk_itat_lurkerclaw": {
+    "page": "Pazury topielca",
+    "file": "Pazur topielca G2 ikona.png",
+    "code": "ItAt_LurkerClaw",
+    "revision": 585350
+  },
+  "item_g2nk_itat_lurkerskin": {
+    "page": "Skóra topielca",
+    "file": "Skóra topielca G2NK ikona.png",
+    "code": "ItAt_LurkerSkin",
+    "revision": 585300
+  },
   "item_g2nk_itat_meatbugflesh": {
     "page": "Owadzie mięso",
     "file": "Owadzie_mięso_(ikonka)_(G2).png",
     "code": "ItAt_Meatbugflesh",
     "revision": 483327
+  },
+  "item_g2nk_itat_rockdragonheart": {
+    "page": "Serce kamiennego smoka",
+    "file": "Ikona serce kamiennego golema (by Ossowski21).png",
+    "code": "ItAt_RockDragonHeart",
+    "revision": 553528
+  },
+  "item_g2nk_itat_shadowfur": {
+    "page": "Skóra cieniostwora",
+    "file": "Skóra cieniostwora G2 ikona.png",
+    "code": "ItAt_ShadowFur",
+    "revision": 585316
+  },
+  "item_g2nk_itat_shadowhorn": {
+    "page": "Róg cieniostwora",
+    "file": "Róg cieniostwora (ikonka) (G2).png",
+    "code": "ItAt_ShadowHorn",
+    "revision": 585337
+  },
+  "item_g2nk_itat_sharkskin": {
+    "page": "Skóra błotnego węża",
+    "file": "Skóra błotnego węża G2 ikona.png",
+    "code": "ItAt_SharkSkin",
+    "revision": 585317
+  },
+  "item_g2nk_itat_sharkteeth": {
+    "page": "Kły błotnego węża",
+    "file": "Kły_błotnego_węża_(ikonka)_(G2NK).png",
+    "code": "ItAt_SharkTeeth",
+    "revision": 585329
+  },
+  "item_g2nk_itat_sheepfur": {
+    "page": "Owcza skóra",
+    "file": "Owcza skóra G2 ikona.png",
+    "code": "ItAt_SheepFur",
+    "revision": 585265
+  },
+  "item_g2nk_itat_skeletonbone": {
+    "page": "Kość szkieletu",
+    "file": "Kość szkieletu (ikonka) (G2).png",
+    "code": "ItAt_SkeletonBone",
+    "revision": 585325
+  },
+  "item_g2nk_itat_sting": {
+    "page": "Żądło krwiopijcy",
+    "file": "Żądło krwiopijcy G2 ikona.png",
+    "code": "ItAt_Sting",
+    "revision": 585660
+  },
+  "item_g2nk_itat_stonegolemheart": {
+    "page": "Serce kamiennego golema",
+    "file": "Serce kamiennego golema G2 ikona.png",
+    "code": "ItAt_StoneGolemHeart",
+    "revision": 585326
+  },
+  "item_g2nk_itat_swampdragonheart": {
+    "page": "Serce błotnego smoka",
+    "file": "Serce_błotnego_smoka_(ikonka)_(G2).png",
+    "code": "ItAt_SwampDragonHeart",
+    "revision": 553424
+  },
+  "item_g2nk_itat_talbinslurkerskin": {
+    "page": "Skóra topielca",
+    "file": "Skóra topielca G2NK ikona.png",
+    "code": "ItAt_TalbinsLurkerSkin",
+    "revision": 585300
+  },
+  "item_g2nk_itat_teeth": {
+    "page": "Kły",
+    "file": "Kły G2 ikona.png",
+    "code": "ItAt_Teeth",
+    "revision": 585328
+  },
+  "item_g2nk_itat_trollblackfur": {
+    "page": "Skóra czarnego trolla",
+    "file": "Skóra trolla G2 ikona.png",
+    "code": "ItAt_TrollBlackFur",
+    "revision": 585315
+  },
+  "item_g2nk_itat_trollfur": {
+    "page": "Skóra trolla",
+    "file": "Skóra trolla G2 ikona.png",
+    "code": "ItAt_TrollFur",
+    "revision": 585298
+  },
+  "item_g2nk_itat_trolltooth": {
+    "page": "Kieł trolla",
+    "file": "Kieł_trolla_(ikonka)_(G2).png",
+    "code": "ItAt_TrollTooth",
+    "revision": 585310
+  },
+  "item_g2nk_itat_undeaddragonsoulstone": {
+    "page": "Kamień duszy smoka-ożywieńca",
+    "file": "Czarna perła ikona G2NK.png",
+    "code": "ItAt_UndeadDragonSoulstone",
+    "revision": 553930
+  },
+  "item_g2nk_itat_waranfiretongue": {
+    "page": "Język ognistego jaszczura",
+    "file": "Język ognistego jaszczura G2 ikona.png",
+    "code": "ItAt_WaranFiretongue",
+    "revision": 585352
+  },
+  "item_g2nk_itat_wargfur": {
+    "page": "Skóra warga",
+    "file": "Skóra warga G2 ikona.png",
+    "code": "ItAt_WargFur",
+    "revision": 585588
+  },
+  "item_g2nk_itat_wing": {
+    "page": "Skrzydła krwiopijcy",
+    "file": "Skrzydła krwiopijcy G2 ikona.png",
+    "code": "ItAt_Wing",
+    "revision": 585321
+  },
+  "item_g2nk_itat_wolffur": {
+    "page": "Skóra wilka",
+    "file": "Skóra wilka ikonka.png",
+    "code": "ItAt_WolfFur",
+    "revision": 585295
   },
   "item_g2nk_itbe_addon_dex_10": {
     "page": "Pas zręczności",
@@ -599,6 +869,12 @@
     "code": "ItFo_Addon_SchnellerHering",
     "revision": 587874
   },
+  "item_g2nk_itfo_addon_shellflesh": {
+    "page": "Ostryga",
+    "file": "Owadzie mięso (ikonka) (G2).png",
+    "code": "ItFo_Addon_Shellflesh",
+    "revision": 519683
+  },
   "item_g2nk_itfo_apple": {
     "page": "Jabłko",
     "file": "Jabłko (ikonka) (G2).png",
@@ -646,6 +922,12 @@
     "file": "Ryba ikonka (Gothic II).png",
     "code": "ItFo_Fish",
     "revision": 530950
+  },
+  "item_g2nk_itfo_fishsoup": {
+    "page": "Zupa rybna",
+    "file": "Zupa rybna (ikonka) (G2).png",
+    "code": "ItFo_FishSoup",
+    "revision": 575327
   },
   "item_g2nk_itfo_halvorfish_mis": {
     "page": "Dziwnie wyglądająca ryba",
@@ -706,6 +988,12 @@
     "file": "Wino G2 ikona.png",
     "code": "ItFo_Wine",
     "revision": 580350
+  },
+  "item_g2nk_itfo_xpstew": {
+    "page": "Gulasz Thekli",
+    "file": "Gulasz (ikonka) (G2).png",
+    "code": "ItFo_XPStew",
+    "revision": 580834
   },
   "item_g2nk_itfomutton": {
     "page": "Smażone mięso",
@@ -803,6 +1091,36 @@
     "code": "ItKe_City_Tower_01",
     "revision": 576193
   },
+  "item_g2nk_itke_city_tower_02": {
+    "page": "Klucz do wieży",
+    "file": "Klucz 1 ikona G2.png",
+    "code": "ItKe_City_Tower_02",
+    "revision": 576193
+  },
+  "item_g2nk_itke_city_tower_03": {
+    "page": "Klucz do wieży",
+    "file": "Klucz 1 ikona G2.png",
+    "code": "ItKe_City_Tower_03",
+    "revision": 576193
+  },
+  "item_g2nk_itke_city_tower_04": {
+    "page": "Klucz do wieży",
+    "file": "Klucz 1 ikona G2.png",
+    "code": "ItKe_City_Tower_04",
+    "revision": 576193
+  },
+  "item_g2nk_itke_city_tower_05": {
+    "page": "Klucz do wieży",
+    "file": "Klucz 1 ikona G2.png",
+    "code": "ItKe_City_Tower_05",
+    "revision": 576193
+  },
+  "item_g2nk_itke_city_tower_06": {
+    "page": "Klucz do wieży",
+    "file": "Klucz 1 ikona G2.png",
+    "code": "ItKe_City_Tower_06",
+    "revision": 576193
+  },
   "item_g2nk_itke_dexter": {
     "page": "Klucz Dextera",
     "file": "Klucz 3 ikona G2.png",
@@ -825,6 +1143,18 @@
     "page": "Stary mosiężny klucz",
     "file": "Klucz 1 ikona G2.png",
     "code": "ItKe_EVT_Crypt_01",
+    "revision": 576290
+  },
+  "item_g2nk_itke_evt_crypt_02": {
+    "page": "Stary mosiężny klucz",
+    "file": "Klucz 1 ikona G2.png",
+    "code": "ItKe_EVT_Crypt_02",
+    "revision": 576290
+  },
+  "item_g2nk_itke_evt_crypt_03": {
+    "page": "Stary mosiężny klucz",
+    "file": "Klucz 1 ikona G2.png",
+    "code": "ItKe_EVT_Crypt_03",
     "revision": 576290
   },
   "item_g2nk_itke_evt_undead_01": {
@@ -879,6 +1209,18 @@
     "page": "Klucz",
     "file": "Klucz 1 ikona G2.png",
     "code": "ItKe_Key_01",
+    "revision": 579697
+  },
+  "item_g2nk_itke_key_02": {
+    "page": "Klucz",
+    "file": "Klucz 1 ikona G2.png",
+    "code": "ItKe_Key_02",
+    "revision": 579697
+  },
+  "item_g2nk_itke_key_03": {
+    "page": "Klucz",
+    "file": "Klucz 1 ikona G2.png",
+    "code": "ItKe_Key_03",
     "revision": 579697
   },
   "item_g2nk_itke_klosterbibliothek": {
@@ -1037,6 +1379,30 @@
     "code": "ItKe_Xardas",
     "revision": 576229
   },
+  "item_g2nk_itlstorch": {
+    "page": "Pochodnia",
+    "file": "Pochodnia G2 ikona.png",
+    "code": "ItLsTorch",
+    "revision": 581755
+  },
+  "item_g2nk_itlstorchburned": {
+    "page": "Pochodnia",
+    "file": "Pochodnia G2 ikona.png",
+    "code": "ItLsTorchBurned",
+    "revision": 581755
+  },
+  "item_g2nk_itlstorchburning": {
+    "page": "Pochodnia",
+    "file": "Pochodnia G2 ikona.png",
+    "code": "ItLsTorchBurning",
+    "revision": 581755
+  },
+  "item_g2nk_itlstorchfirespit": {
+    "page": "Pochodnia",
+    "file": "Pochodnia G2 ikona.png",
+    "code": "ItLsTorchFirespit",
+    "revision": 581755
+  },
   "item_g2nk_itmi_addon_bloodwyn_kopf": {
     "page": "Głowa Bloodwyna",
     "file": "Głowa Bloodwyna G2NK ikona.png",
@@ -1144,6 +1510,12 @@
     "file": "Złoty puchar G2 ikona.png",
     "code": "ItMi_Bloodcup_Mis",
     "revision": 578837
+  },
+  "item_g2nk_itmi_bromorsgeld_addon": {
+    "page": "Złota misa Bromora (przedmiot)",
+    "file": "Złote naczynie (ikonka) (G2NK).png",
+    "code": "ItMi_BromorsGeld_Addon",
+    "revision": 569973
   },
   "item_g2nk_itmi_broom": {
     "page": "Miotła",
@@ -1601,6 +1973,12 @@
     "code": "ItMi_SumpfTabak",
     "revision": 587864
   },
+  "item_g2nk_itmi_tempeltorkey": {
+    "page": "Kamienna tablica Quarhodrona",
+    "file": "Kamienna tablica Quarhodrona ikona (GII).png",
+    "code": "ItMi_TempelTorKey",
+    "revision": 573148
+  },
   "item_g2nk_itmi_theklaspaket": {
     "page": "Paczka Thekli",
     "file": "Dostawa Beltrama ikona (GII).png",
@@ -1631,6 +2009,12 @@
     "code": "ItMiSwordRaw",
     "revision": 591809
   },
+  "item_g2nk_itmiswordrawhot": {
+    "page": "Rozgrzana stal",
+    "file": "Gorąca stal G2 ikona.png",
+    "code": "ItMiSwordRawHot",
+    "revision": 570227
+  },
   "item_g2nk_itmw_1h_bau_axe": {
     "page": "Sierp",
     "file": "Sierp (ikonka) (G2).png",
@@ -1642,6 +2026,12 @@
     "file": "Ikona laga (g2 NK) (by Ossowski21).png",
     "code": "ItMw_1H_Bau_Mace",
     "revision": 562539
+  },
+  "item_g2nk_itmw_1h_blessed_01": {
+    "page": "Kiepskie ostrze magiczne (broń jednoręczna)",
+    "file": "Kiepskie_ostrze_magiczne_(1H)_(ikonka)_(G2).png",
+    "code": "ItMw_1H_Blessed_01",
+    "revision": 550281
   },
   "item_g2nk_itmw_1h_blessed_02": {
     "page": "Błogosławione ostrze magiczne",
@@ -1685,11 +2075,29 @@
     "code": "ItMw_1H_Mace_L_04",
     "revision": 568375
   },
+  "item_g2nk_itmw_1h_mil_sword": {
+    "page": "Kiepski szeroki miecz",
+    "file": "Kiepski szeroki miecz G2 ikona.png",
+    "code": "ItMw_1H_Mil_Sword",
+    "revision": 588507
+  },
   "item_g2nk_itmw_1h_misc_axe": {
     "page": "Zardzewiały topór",
     "file": "Zardzewiały_topór_(Gothic_II)_(ikona).png",
     "code": "ItMw_1H_Misc_Axe",
     "revision": 583399
+  },
+  "item_g2nk_itmw_1h_misc_sword": {
+    "page": "Zardzewiały krótki miecz",
+    "file": "Zardzewiały krótki miecz G2 ikona.png",
+    "code": "ItMw_1H_Misc_Sword",
+    "revision": 580216
+  },
+  "item_g2nk_itmw_1h_pal_sword": {
+    "page": "Miecz paladyna",
+    "file": "Miecz paladyna G2 ikona.png",
+    "code": "ItMw_1H_Pal_Sword",
+    "revision": 579099
   },
   "item_g2nk_itmw_1h_sld_axe": {
     "page": "Kiepski tasak",
@@ -1739,6 +2147,12 @@
     "code": "ItMw_1H_Vlk_Axe",
     "revision": 556728
   },
+  "item_g2nk_itmw_1h_vlk_dagger": {
+    "page": "Sztylet",
+    "file": "Sztylet_(ikonka)_(G2).png",
+    "code": "ItMw_1H_Vlk_Dagger",
+    "revision": 579096
+  },
   "item_g2nk_itmw_1h_vlk_mace": {
     "page": "Laska",
     "file": "Laska G2 ikona.png",
@@ -1756,6 +2170,18 @@
     "file": "Kilof (Gothic II) (ikona).png",
     "code": "ItMw_2H_Axe_L_01",
     "revision": 581517
+  },
+  "item_g2nk_itmw_2h_bau_axe": {
+    "page": "Topór drwala",
+    "file": "Topór drwala (ikonka) (G2).png",
+    "code": "ItMw_2H_Bau_Axe",
+    "revision": 567166
+  },
+  "item_g2nk_itmw_2h_blessed_01": {
+    "page": "Kiepskie ostrze magiczne (broń dwuręczna)",
+    "file": "Kiepskie ostrze magiczne (2H) (ikonka) (G2).png",
+    "code": "ItMw_2H_Blessed_01",
+    "revision": 568400
   },
   "item_g2nk_itmw_2h_blessed_02": {
     "page": "Miecz zakonu",
@@ -1781,6 +2207,12 @@
     "code": "ItMw_2H_Orcaxe_02",
     "revision": 585659
   },
+  "item_g2nk_itmw_2h_orcaxe_03": {
+    "page": "Ciężki orkowy topór",
+    "file": "Ciężki orkowy topór G2 ikona.png",
+    "code": "ItMw_2H_Orcaxe_03",
+    "revision": 571065
+  },
   "item_g2nk_itmw_2h_orcaxe_04": {
     "page": "Ogromny orkowy topór",
     "file": "Ogromny orkowy topór (Gothic II) (ikona).png",
@@ -1792,6 +2224,12 @@
     "file": "Jaszczurzy miecz (Gothic II) (ikona).png",
     "code": "ItMw_2H_OrcSword_01",
     "revision": 570682
+  },
+  "item_g2nk_itmw_2h_orcsword_02": {
+    "page": "Orkowy miecz wojenny",
+    "file": "Orkowy_miecz_wojenny_(ikonka)_(G2).png",
+    "code": "ItMw_2H_OrcSword_02",
+    "revision": 579106
   },
   "item_g2nk_itmw_2h_pal_sword": {
     "page": "Miecz dwuręczny paladyna",
@@ -1822,6 +2260,18 @@
     "file": "Magiczny miecz dwuręczny G2 ikona.png",
     "code": "ItMw_2H_Special_01",
     "revision": 571078
+  },
+  "item_g2nk_itmw_2h_special_02": {
+    "page": "Ciężki magiczny miecz dwuręczny",
+    "file": "Ciężki magiczny miecz dwuręczny G2 ikona.png",
+    "code": "ItMw_2H_Special_02",
+    "revision": 571062
+  },
+  "item_g2nk_itmw_2h_special_03": {
+    "page": "Ciężkie magiczne ostrze bojowe",
+    "file": "Ciężkie magiczne ostrze bojowe G2 ikona.png",
+    "code": "ItMw_2H_Special_03",
+    "revision": 571061
   },
   "item_g2nk_itmw_2h_special_04": {
     "page": "Duże magiczne ostrze na smoki",
@@ -1937,6 +2387,12 @@
     "code": "ItMw_Addon_Stab04",
     "revision": 542442
   },
+  "item_g2nk_itmw_addon_stab05": {
+    "page": "Tajfun",
+    "file": "Kostur maga wody (ikonka) (G2NK).png",
+    "code": "ItMw_Addon_Stab05",
+    "revision": 522880
+  },
   "item_g2nk_itmw_alrikssword_mis": {
     "page": "Miecz Alrika (broń)",
     "file": "Kiepski miecz G2 ikona.png",
@@ -1961,10 +2417,238 @@
     "code": "ItMw_BeliarWeapon_1H_01",
     "revision": 583976
   },
+  "item_g2nk_itmw_beliarweapon_1h_02": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_1H_02",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_1h_03": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_1H_03",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_1h_04": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_1H_04",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_1h_05": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_1H_05",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_1h_06": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_1H_06",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_1h_07": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_1H_07",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_1h_08": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_1H_08",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_1h_09": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_1H_09",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_1h_10": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_1H_10",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_1h_11": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_1H_11",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_1h_12": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_1H_12",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_1h_13": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_1H_13",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_1h_14": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_1H_14",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_1h_15": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_1H_15",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_1h_16": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_1H_16",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_1h_17": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_1H_17",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_1h_18": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_1H_18",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_1h_19": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_1H_19",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_1h_20": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_1H_20",
+    "revision": 583976
+  },
   "item_g2nk_itmw_beliarweapon_2h_01": {
     "page": "Szpon Beliara",
     "file": "Szpon Beliara dwuręczny G2NK ikona.png",
     "code": "ItMw_BeliarWeapon_2H_01",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_2h_02": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_2H_02",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_2h_03": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_2H_03",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_2h_04": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_2H_04",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_2h_05": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_2H_05",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_2h_06": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_2H_06",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_2h_07": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_2H_07",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_2h_08": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_2H_08",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_2h_09": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_2H_09",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_2h_10": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_2H_10",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_2h_11": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_2H_11",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_2h_12": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_2H_12",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_2h_13": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_2H_13",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_2h_14": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_2H_14",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_2h_15": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_2H_15",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_2h_16": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_2H_16",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_2h_17": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_2H_17",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_2h_18": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_2H_18",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_2h_19": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_2H_19",
+    "revision": 583976
+  },
+  "item_g2nk_itmw_beliarweapon_2h_20": {
+    "page": "Szpon Beliara",
+    "file": "Szpon Beliara dwuręczny G2NK ikona.png",
+    "code": "ItMw_BeliarWeapon_2H_20",
     "revision": 583976
   },
   "item_g2nk_itmw_beliarweapon_fire": {
@@ -2014,6 +2698,12 @@
     "file": "Halabarda_(ikonka)_(G2).png",
     "code": "ItMw_Hellebarde",
     "revision": 575309
+  },
+  "item_g2nk_itmw_inquisitor": {
+    "page": "Inkwizytor (Gothic II)",
+    "file": "Inkwizytor G2 ikona.png",
+    "code": "ItMw_Inquisitor",
+    "revision": 573187
   },
   "item_g2nk_itmw_kriegshammer1": {
     "page": "Młot wojenny",
@@ -2087,6 +2777,12 @@
     "code": "ItMw_Piratensaebel",
     "revision": 571199
   },
+  "item_g2nk_itmw_rabenschnabel": {
+    "page": "Kruczy dziób",
+    "file": "Kruczy dziób G2 ikona.png",
+    "code": "ItMw_Rabenschnabel",
+    "revision": 554074
+  },
   "item_g2nk_itmw_rangerstaff_addon": {
     "page": "Pika bojowa Wodnego Kręgu",
     "file": "Pika bojowa G2 ikona.png",
@@ -2123,6 +2819,12 @@
     "code": "ItMw_Schiffsaxt",
     "revision": 568388
   },
+  "item_g2nk_itmw_schlachtaxt": {
+    "page": "Topór wojenny",
+    "file": "Miażdżydeska (ikonka) (G2NK).png",
+    "code": "ItMw_Schlachtaxt",
+    "revision": 569307
+  },
   "item_g2nk_itmw_schwert": {
     "page": "Kiepski długi miecz",
     "file": "Kiepski długi miecz G2 ikona.png",
@@ -2134,6 +2836,12 @@
     "file": "Dobry miecz G2 ikona.png",
     "code": "ItMw_Schwert1",
     "revision": 571141
+  },
+  "item_g2nk_itmw_schwert2": {
+    "page": "Długi miecz",
+    "file": "Długi miecz G2 ikona.png",
+    "code": "ItMw_Schwert2",
+    "revision": 581346
   },
   "item_g2nk_itmw_schwert3": {
     "page": "Kiepski miecz półtoraręczny",
@@ -2393,6 +3101,18 @@
     "code": "ItPo_DragonEggDrinkNeoras_Mis",
     "revision": 553495
   },
+  "item_g2nk_itpo_healhilda_mis": {
+    "page": "Uzdrowienie czarnej gorączki",
+    "file": "Łzy Innosa (ikonka) (G2).png",
+    "code": "ItPo_HealHilda_Mis",
+    "revision": 571371
+  },
+  "item_g2nk_itpo_healobsession_mis": {
+    "page": "Uleczenie z opętania",
+    "file": "Łzy Innosa (ikonka) (G2).png",
+    "code": "ItPo_HealObsession_Mis",
+    "revision": 563497
+  },
   "item_g2nk_itpo_healrandolph_mis": {
     "page": "Leczenie z nałogu",
     "file": "Łzy_Innosa_(ikonka)_(G2).png",
@@ -2471,6 +3191,18 @@
     "code": "ItPo_Perm_LittleMana",
     "revision": 567436
   },
+  "item_g2nk_itpo_perm_mana": {
+    "page": "Eliksir ducha",
+    "file": "Eliksir ducha G2 ikona.png",
+    "code": "ItPo_Perm_Mana",
+    "revision": 579774
+  },
+  "item_g2nk_itpo_perm_str": {
+    "page": "Eliksir siły",
+    "file": "Eliksir siły G2 ikona.png",
+    "code": "ItPo_Perm_Str",
+    "revision": 583651
+  },
   "item_g2nk_itpo_potionofdeath_01_mis": {
     "page": "Łzy Innosa",
     "file": "Łzy_Innosa_(ikonka)_(G2).png",
@@ -2488,6 +3220,18 @@
     "file": "Mikstura szybkości G2 ikona.png",
     "code": "ItPo_Speed",
     "revision": 554397
+  },
+  "item_g2nk_itpo_story": {
+    "page": "Szczęście",
+    "file": "Mikstura wydzieliny ze smoczych jaj (ikonka) (G2).png",
+    "code": "ItPo_Story",
+    "revision": 552922
+  },
+  "item_g2nk_itri_addon_bandittrader": {
+    "page": "Rzeźbiony pierścień zamorskiej gildii Araxos",
+    "file": "Pierścień kamiennej skóry (ikonka) (G2).png",
+    "code": "ItRi_Addon_BanditTrader",
+    "revision": 551092
   },
   "item_g2nk_itri_addon_health_01": {
     "page": "Pierścień uzdrowiciela",
@@ -2531,11 +3275,35 @@
     "code": "ItRi_Addon_Str_02",
     "revision": 559960
   },
+  "item_g2nk_itri_dex_01": {
+    "page": "Pierścień zdolności",
+    "file": "Pierścień zdolności G2 ikona.png",
+    "code": "ItRi_Dex_01",
+    "revision": 580872
+  },
+  "item_g2nk_itri_dex_02": {
+    "page": "Pierścień zręczności",
+    "file": "Pierścień zręczności G2 ikona.png",
+    "code": "ItRi_Dex_02",
+    "revision": 551130
+  },
+  "item_g2nk_itri_dex_strg_01": {
+    "page": "Pierścień mocy",
+    "file": "Pierścień mocy typ 1 G2 ikona.png",
+    "code": "ItRi_Dex_Strg_01",
+    "revision": 575391
+  },
   "item_g2nk_itri_hp_01": {
     "page": "Pierścień życia",
     "file": "Pierścień życia ikona (Gothic II).png",
     "code": "ItRi_HP_01",
     "revision": 562763
+  },
+  "item_g2nk_itri_hp_02": {
+    "page": "Pierścień żywotności",
+    "file": "Pierścień żywotności G2 ikona.png",
+    "code": "ItRi_HP_02",
+    "revision": 551131
   },
   "item_g2nk_itri_hp_mana_01": {
     "page": "Pierścień oświecenia",
@@ -2554,6 +3322,12 @@
     "file": "Pierścień magii G2 ikona.png",
     "code": "ItRi_Mana_01",
     "revision": 567172
+  },
+  "item_g2nk_itri_mana_02": {
+    "page": "Pierścień gwiezdnej mocy",
+    "file": "Ikona pierścień gwiezdnej mocy.png",
+    "code": "ItRi_Mana_02",
+    "revision": 551043
   },
   "item_g2nk_itri_orcelitering": {
     "page": "Pierścień orkowych przywódców",
@@ -2579,6 +3353,18 @@
     "code": "ItRi_Prot_Fire_01",
     "revision": 562705
   },
+  "item_g2nk_itri_prot_fire_02": {
+    "page": "Pierścień ognia",
+    "file": "Pierścień ognia G2 ikona.png",
+    "code": "ItRi_Prot_Fire_02",
+    "revision": 560013
+  },
+  "item_g2nk_itri_prot_mage_01": {
+    "page": "Pierścień ducha",
+    "file": "Pierścień ducha G2 ikona.png",
+    "code": "ItRi_Prot_Mage_01",
+    "revision": 560014
+  },
   "item_g2nk_itri_prot_mage_02": {
     "page": "Pierścień obrony",
     "file": "Pierścień obrony G2 ikona.png",
@@ -2591,11 +3377,29 @@
     "code": "ItRi_Prot_Point_01",
     "revision": 562693
   },
+  "item_g2nk_itri_prot_point_01_mis": {
+    "page": "Pierścień Constantina (przedmiot)",
+    "file": "Pierścień drewnianej skóry G2 ikona.png",
+    "code": "ItRi_Prot_Point_01_Mis",
+    "revision": 560010
+  },
   "item_g2nk_itri_prot_point_02": {
     "page": "Pierścień kamiennej skóry",
     "file": "Pierścień_kamiennej_skóry_(ikonka)_(G2).png",
     "code": "ItRi_Prot_Point_02",
     "revision": 575390
+  },
+  "item_g2nk_itri_prot_total_01": {
+    "page": "Pierścień wiecznych zwycięstw",
+    "file": "Pierścień wiecznych zwycięstw G2 ikona.png",
+    "code": "ItRi_Prot_Total_01",
+    "revision": 570074
+  },
+  "item_g2nk_itri_prot_total_02": {
+    "page": "Pierścień nietykalności",
+    "file": "Pierścień Morgana (ikona) (by SpY).png",
+    "code": "ItRi_Prot_Total_02",
+    "revision": 560015
   },
   "item_g2nk_itri_ranger_addon": {
     "page": "Pierścień z akwamarynem",
@@ -2609,6 +3413,12 @@
     "code": "ItRi_Ranger_Lares_Addon",
     "revision": 570078
   },
+  "item_g2nk_itri_str_01": {
+    "page": "Pierścień mocy",
+    "file": "Pierścień mocy typ 1 G2 ikona.png",
+    "code": "ItRi_Str_01",
+    "revision": 575391
+  },
   "item_g2nk_itri_str_02": {
     "page": "Pierścień siły",
     "file": "Pierścień siły G2 ikona.png",
@@ -2620,6 +3430,12 @@
     "file": "Pierścień życia ikona (Gothic II).png",
     "code": "ItRi_Tengron",
     "revision": 576307
+  },
+  "item_g2nk_itri_valentinosring": {
+    "page": "Pierścień Valentina",
+    "file": "Pierścień żelaznej skóry G2 ikona.png",
+    "code": "ItRi_ValentinosRing",
+    "revision": 559797
   },
   "item_g2nk_itru_armyofdarkness": {
     "page": "Armia ciemności",
@@ -2645,6 +3461,12 @@
     "code": "ItRu_Deathball",
     "revision": 584820
   },
+  "item_g2nk_itru_deathbolt": {
+    "page": "Pocisk śmierci",
+    "file": "Szkodzenie złu runa G2 ikona.png",
+    "code": "ItRu_Deathbolt",
+    "revision": 528973
+  },
   "item_g2nk_itru_firerain": {
     "page": "Deszcz ognia",
     "file": "Deszcz ognia (runa) (G2NK).png",
@@ -2668,6 +3490,12 @@
     "file": "Lodowa lanca (Gothic II, runa).png",
     "code": "ItRu_Icelance",
     "revision": 571261
+  },
+  "item_g2nk_itru_masterofdisaster": {
+    "page": "Święty pocisk",
+    "file": "Święty_pocisk_(runa)_(ikonka)_(G2).png",
+    "code": "ItRu_MasterOfDisaster",
+    "revision": 562572
   },
   "item_g2nk_itru_palteleportsecret": {
     "page": "Teleportacja do tajnej komnaty",
@@ -2771,11 +3599,29 @@
     "code": "ItRu_Thunderstorm",
     "revision": 586038
   },
+  "item_g2nk_itrw_addon_firearrow": {
+    "page": "Ognista strzała",
+    "file": "Strzała (ikonka) (G2).png",
+    "code": "ItRw_Addon_FireArrow",
+    "revision": 574104
+  },
   "item_g2nk_itrw_addon_firebow": {
     "page": "Ognisty łuk",
     "file": "Ognisty łuk GIINK ico.png",
     "code": "ItRw_Addon_Firebow",
     "revision": 581059
+  },
+  "item_g2nk_itrw_addon_magicarrow": {
+    "page": "Magiczna strzała",
+    "file": "Strzała (ikonka) (G2).png",
+    "code": "ItRw_Addon_MagicArrow",
+    "revision": 576260
+  },
+  "item_g2nk_itrw_addon_magicbolt": {
+    "page": "Magiczny bełt",
+    "file": "Bełt (ikonka) (G2).png",
+    "code": "ItRw_Addon_MagicBolt",
+    "revision": 576259
   },
   "item_g2nk_itrw_addon_magicbow": {
     "page": "Magiczny łuk",
@@ -2843,6 +3689,12 @@
     "code": "ItRw_Bow_L_03",
     "revision": 582226
   },
+  "item_g2nk_itrw_bow_l_03_mis": {
+    "page": "Łuk myśliwski Bospera",
+    "file": "Łuk myśliwski G2 ikona.png",
+    "code": "ItRw_Bow_L_03_Mis",
+    "revision": 575357
+  },
   "item_g2nk_itrw_bow_l_04": {
     "page": "Łuk z wiązu",
     "file": "Łuk jesionowy G2 ikona.png",
@@ -2885,11 +3737,23 @@
     "code": "ItRw_Crossbow_H_02",
     "revision": 591424
   },
+  "item_g2nk_itrw_crossbow_l_01": {
+    "page": "Kusza myśliwska",
+    "file": "Lekka kusza G2 ikona.png",
+    "code": "ItRw_Crossbow_L_01",
+    "revision": 581071
+  },
   "item_g2nk_itrw_crossbow_l_02": {
     "page": "Lekka kusza",
     "file": "Lekka kusza G2 ikona.png",
     "code": "ItRw_Crossbow_L_02",
     "revision": 583112
+  },
+  "item_g2nk_itrw_crossbow_m_01": {
+    "page": "Kusza",
+    "file": "Lekka kusza G2 ikona.png",
+    "code": "ItRw_Crossbow_M_01",
+    "revision": 581068
   },
   "item_g2nk_itrw_crossbow_m_02": {
     "page": "Kusza bojowa",
@@ -2903,6 +3767,18 @@
     "code": "ItRw_DragomirsArmbrust_Mis",
     "revision": 561836
   },
+  "item_g2nk_itrw_mil_crossbow": {
+    "page": "Kusza",
+    "file": "Lekka kusza G2 ikona.png",
+    "code": "ItRw_Mil_Crossbow",
+    "revision": 581068
+  },
+  "item_g2nk_itrw_sengrathsarmbrust_mis": {
+    "page": "Kusza Sengratha",
+    "file": "Lekka kusza G2 ikona.png",
+    "code": "ItRw_SengrathsArmbrust_Mis",
+    "revision": 569323
+  },
   "item_g2nk_itrw_sld_bow": {
     "page": "Łuk",
     "file": "Długi łuk G2 ikona.png",
@@ -2915,11 +3791,35 @@
     "code": "ItSc_ArmyOfDarkness",
     "revision": 562190
   },
+  "item_g2nk_itsc_breathofdeath": {
+    "page": "Tchnienie śmierci",
+    "file": "Tchnienie śmierci (zwój).png",
+    "code": "ItSc_BreathOfDeath",
+    "revision": 573430
+  },
+  "item_g2nk_itsc_chargefireball": {
+    "page": "Duża kula ognia",
+    "file": "Duża Kula Ognia Zwój GII.png",
+    "code": "ItSc_ChargeFireball",
+    "revision": 528891
+  },
   "item_g2nk_itsc_charm": {
     "page": "Niepamięć",
     "file": "Sen niepamięć (zwój) (ikona).png",
     "code": "ItSc_Charm",
     "revision": 585193
+  },
+  "item_g2nk_itsc_fear": {
+    "page": "Strach",
+    "file": "Strach Zwój Gothic II.png",
+    "code": "ItSc_Fear",
+    "revision": 581481
+  },
+  "item_g2nk_itsc_firebolt": {
+    "page": "Ognisty pocisk",
+    "file": "Ognista strzała (zwój).png",
+    "code": "ItSc_FireBolt",
+    "revision": 583336
   },
   "item_g2nk_itsc_firerain": {
     "page": "Deszcz ognia",
@@ -2927,11 +3827,131 @@
     "code": "ItSc_Firerain",
     "revision": 562302
   },
+  "item_g2nk_itsc_firestorm": {
+    "page": "Mała burza ognista",
+    "file": "MałaBurzaOgnistaZwojByGaroK.png",
+    "code": "ItSc_Firestorm",
+    "revision": 528975
+  },
+  "item_g2nk_itsc_fullheal": {
+    "page": "Leczenie ciężkich ran",
+    "file": "Leczenie ciężkich ran (G2, zwój).png",
+    "code": "ItSc_FullHeal",
+    "revision": 589606
+  },
+  "item_g2nk_itsc_geyser": {
+    "page": "Gejzer",
+    "file": "Gejzer (Gothic II, zwój).png",
+    "code": "ItSc_Geyser",
+    "revision": 528984
+  },
+  "item_g2nk_itsc_harmundead": {
+    "page": "Śmierć ożywieńcom",
+    "file": "Zniszczenie ożywieńca zwój G2.png",
+    "code": "ItSc_HarmUndead",
+    "revision": 579575
+  },
+  "item_g2nk_itsc_icebolt": {
+    "page": "Lodowa strzała",
+    "file": "Lodowa strzała (GII, zwój).png",
+    "code": "ItSc_Icebolt",
+    "revision": 575358
+  },
+  "item_g2nk_itsc_icecube": {
+    "page": "Bryła lodu",
+    "file": "Bryła Lodu GII Zwój.png",
+    "code": "ItSc_IceCube",
+    "revision": 586607
+  },
   "item_g2nk_itsc_icelance": {
     "page": "Lodowa lanca",
     "file": "Lodowa lanca (Gothic II, zwój).png",
     "code": "ItSc_Icelance",
     "revision": 571261
+  },
+  "item_g2nk_itsc_icewave": {
+    "page": "Lodowa fala",
+    "file": "Lodowa_fala_(zwój)_(G2).png",
+    "code": "ItSc_IceWave",
+    "revision": 529163
+  },
+  "item_g2nk_itsc_instantfireball": {
+    "page": "Kula ognia",
+    "file": "Kula ognia (zwój) (G2).png",
+    "code": "ItSc_InstantFireball",
+    "revision": 575241
+  },
+  "item_g2nk_itsc_light": {
+    "page": "Światło",
+    "file": "Światło (zwój) (G2).png",
+    "code": "ItSc_Light",
+    "revision": 562111
+  },
+  "item_g2nk_itsc_lightheal": {
+    "page": "Leczenie lekkich ran",
+    "file": "Leczenie_lekkich_ran_(zwój)_(G2).png",
+    "code": "ItSc_LightHeal",
+    "revision": 575483
+  },
+  "item_g2nk_itsc_lightningflash": {
+    "page": "Błyskawica",
+    "file": "Byskawica zwoj GII.png",
+    "code": "ItSc_LightningFlash",
+    "revision": 566931
+  },
+  "item_g2nk_itsc_massdeath": {
+    "page": "Śmiertelna fala",
+    "file": "Śmiertelna Fala Zwój GII.png",
+    "code": "ItSc_MassDeath",
+    "revision": 530210
+  },
+  "item_g2nk_itsc_mediumheal": {
+    "page": "Leczenie średnich ran",
+    "file": "Leczenie średnich ran (zwój) (G2).png",
+    "code": "ItSc_MediumHeal",
+    "revision": 551440
+  },
+  "item_g2nk_itsc_paldestroyevil": {
+    "page": "Zniszczenie zła",
+    "file": "Zniszczenie zła zwój G2.png",
+    "code": "ItSc_PalDestroyEvil",
+    "revision": 569812
+  },
+  "item_g2nk_itsc_palfullheal": {
+    "page": "Większe uleczenie",
+    "file": "Większe uleczenie (zwój).png",
+    "code": "ItSc_PalFullHeal",
+    "revision": 575730
+  },
+  "item_g2nk_itsc_palholybolt": {
+    "page": "Święta strzała",
+    "file": "Święta strzała zwój.png",
+    "code": "ItSc_PalHolyBolt",
+    "revision": 569813
+  },
+  "item_g2nk_itsc_pallight": {
+    "page": "Święty płomień",
+    "file": "Zwój święty płomien (by Ossowski21).png",
+    "code": "ItSc_PalLight",
+    "revision": 569816
+  },
+  "item_g2nk_itsc_pallightheal": {
+    "page": "Pomniejsze uleczenie",
+    "file": "Pomniejsze uleczenie (zwój).png",
+    "code": "ItSc_PalLightHeal",
+    "revision": 569814
+  },
+  "item_g2nk_itsc_palmediumheal": {
+    "page": "Średnie uleczenie",
+    "file": "średnie uleczenie zwój.png",
+    "code": "ItSc_PalMediumHeal",
+    "revision": 569819
+  },
+  "item_g2nk_itsc_palrepelevil": {
+    "page": "Szkodzenie złu",
+    "file": "Szkodzenie złu zwój.png",
+    "code": "ItSc_PalRepelEvil",
+    "revision": 569811
   },
   "item_g2nk_itsc_pyrokinesis": {
     "page": "Duża burza ognista",
@@ -2939,17 +3959,95 @@
     "code": "ItSc_Pyrokinesis",
     "revision": 544599
   },
+  "item_g2nk_itsc_shrink": {
+    "page": "Zmniejszenie potwora",
+    "file": "Zmniejszenie_potwora_(zwój)_(G2).png",
+    "code": "ItSc_Shrink",
+    "revision": 579178
+  },
+  "item_g2nk_itsc_sleep": {
+    "page": "Sen",
+    "file": "Sen Zwój Gothic II.png",
+    "code": "ItSc_Sleep",
+    "revision": 581537
+  },
+  "item_g2nk_itsc_sumdemon": {
+    "page": "Przyzwanie demona",
+    "file": "Przyzwanie Demona Zwój GII.png",
+    "code": "ItSc_SumDemon",
+    "revision": 562191
+  },
+  "item_g2nk_itsc_sumgobskel": {
+    "page": "Tworzenie szkieletu goblina",
+    "file": "Tworzenie szkieletu goblina (zwój).png",
+    "code": "ItSc_SumGobSkel",
+    "revision": 530994
+  },
+  "item_g2nk_itsc_sumgol": {
+    "page": "Przyzwanie golema",
+    "file": "Obudzenie Golema Zwój GII.png",
+    "code": "ItSc_SumGol",
+    "revision": 567179
+  },
   "item_g2nk_itsc_summonmud": {
     "page": "Przyzwanie błotniaka",
     "file": "Przyzwanie demona zwój G2 ikona.png",
     "code": "ItSc_SummonMud",
     "revision": 576155
   },
+  "item_g2nk_itsc_sumskel": {
+    "page": "Tworzenie szkieletu",
+    "file": "Tworzenie szkieletu (zwój) (G2).png",
+    "code": "ItSc_SumSkel",
+    "revision": 530301
+  },
+  "item_g2nk_itsc_sumwolf": {
+    "page": "Przyzwanie wilka",
+    "file": "Przyzwanie Wilka GII.png",
+    "code": "ItSc_SumWolf",
+    "revision": 555563
+  },
+  "item_g2nk_itsc_thunderball": {
+    "page": "Piorun kulisty",
+    "file": "Piorun_Kulisty_Zwój_GII.png",
+    "code": "ItSc_ThunderBall",
+    "revision": 557114
+  },
   "item_g2nk_itsc_thunderstorm": {
     "page": "Grom (zaklęcie z Gothic II: Noc Kruka)",
     "file": "Grom (Gothic II, zwój).png",
     "code": "ItSc_Thunderstorm",
     "revision": 586038
+  },
+  "item_g2nk_itsc_trfdragonsnapper": {
+    "page": "Przemiana w smoczego zębacza",
+    "file": "Przemiana_w_smoczego_zębacza_(zwój)_(ikonka)_(G2).png",
+    "code": "ItSc_TrfDragonSnapper",
+    "revision": 529174
+  },
+  "item_g2nk_itsc_waterfist": {
+    "page": "Wodna pięść",
+    "file": "Wodna pięść zwój G2NK.png",
+    "code": "ItSc_Waterfist",
+    "revision": 528988
+  },
+  "item_g2nk_itsc_whirlwind": {
+    "page": "Wir",
+    "file": "Wir zwój G2NK.png",
+    "code": "ItSc_Whirlwind",
+    "revision": 565079
+  },
+  "item_g2nk_itsc_windfist": {
+    "page": "Pięść wichru",
+    "file": "Pięść_wichru_(zwój)_(G2).png",
+    "code": "ItSc_Windfist",
+    "revision": 579485
+  },
+  "item_g2nk_itsc_zap": {
+    "page": "Mała błyskawica",
+    "file": "Mała błyskawica (zwój).png",
+    "code": "ItSc_Zap",
+    "revision": 554854
   },
   "item_g2nk_itse_addon_cavalornsbeutel": {
     "page": "Skórzana torba Cavalorna",
@@ -3035,11 +4133,47 @@
     "code": "ItSe_XardasNotfallBeutel_Mis",
     "revision": 562503
   },
+  "item_g2nk_itwr_addon_axtanleitung": {
+    "page": "Przepis na bandycki topór",
+    "file": "List otwarty G2 ikona.png",
+    "code": "ItWr_Addon_AxtAnleitung",
+    "revision": 576293
+  },
   "item_g2nk_itwr_addon_bandittrader": {
     "page": "Dostawa (list)",
     "file": "Zamknięty list GII ico.png",
     "code": "ItWr_Addon_BanditTrader",
     "revision": 576363
+  },
+  "item_g2nk_itwr_addon_booklp2": {
+    "page": "Księga wiedzy",
+    "file": "Księga 2 G2 ikona.png",
+    "code": "ItWr_Addon_BookLP2",
+    "revision": 576218
+  },
+  "item_g2nk_itwr_addon_bookxp250": {
+    "page": "Zebrane doświadczenie",
+    "file": "Księga 1 G2 ikona.png",
+    "code": "ItWr_Addon_BookXP250",
+    "revision": 576265
+  },
+  "item_g2nk_itwr_addon_francisabrechnung_mis": {
+    "page": "Wynagrodzenie",
+    "file": "Księga 5 G2 ikona.png",
+    "code": "ItWr_Addon_FrancisAbrechnung_Mis",
+    "revision": 553270
+  },
+  "item_g2nk_itwr_addon_gregslogbuch_mis": {
+    "page": "Dziennik Grega",
+    "file": "Księga 1 G2 ikona.png",
+    "code": "ItWr_Addon_GregsLogbuch_Mis",
+    "revision": 553228
+  },
+  "item_g2nk_itwr_addon_health_04": {
+    "page": "Przepis na pełnię życia",
+    "file": "List otwarty G2 ikona.png",
+    "code": "ItWr_Addon_Health_04",
+    "revision": 552561
   },
   "item_g2nk_itwr_addon_hinweis_01": {
     "page": "Ważna wiadomość (z chaty na bagnie)",
@@ -3053,11 +4187,119 @@
     "code": "ItWr_Addon_Hinweis_02",
     "revision": 555129
   },
+  "item_g2nk_itwr_addon_joint_01": {
+    "page": "Zielony nowicjusz (przepis)",
+    "file": "List otwarty G2 ikona.png",
+    "code": "ItWr_Addon_Joint_01",
+    "revision": 553464
+  },
+  "item_g2nk_itwr_addon_lou_rezept": {
+    "page": "Przepis na Młot Lou",
+    "file": "List otwarty G2 ikona.png",
+    "code": "ItWr_Addon_Lou_Rezept",
+    "revision": 582396
+  },
+  "item_g2nk_itwr_addon_lou_rezept2": {
+    "page": "Przepis na podwójny Młot Lou",
+    "file": "List otwarty G2 ikona.png",
+    "code": "ItWr_Addon_Lou_Rezept2",
+    "revision": 576365
+  },
+  "item_g2nk_itwr_addon_mana_04": {
+    "page": "Przepis na pełnię many",
+    "file": "List otwarty G2 ikona.png",
+    "code": "ItWr_Addon_Mana_04",
+    "revision": 589586
+  },
+  "item_g2nk_itwr_addon_mcelixier_01": {
+    "page": "Przepis na miksturę przemiany duszy",
+    "file": "List otwarty G2 ikona.png",
+    "code": "ItWr_Addon_MCElixier_01",
+    "revision": 576467
+  },
+  "item_g2nk_itwr_addon_piratentod": {
+    "page": "Przepis na szybkiego śledzia",
+    "file": "List otwarty G2 ikona.png",
+    "code": "ItWr_Addon_Piratentod",
+    "revision": 552563
+  },
   "item_g2nk_itwr_addon_pirates_01": {
     "page": "Brudny papier",
     "file": "List otwarty G2 ikona.png",
     "code": "ItWr_Addon_Pirates_01",
     "revision": 576464
+  },
+  "item_g2nk_itwr_addon_runemaking_kdf_circ1": {
+    "page": "Księga runiczna Magów Ognia (1. krąg)",
+    "file": "Księga 3 G2 ikona.png",
+    "code": "ItWr_Addon_Runemaking_KdF_Circ1",
+    "revision": 576391
+  },
+  "item_g2nk_itwr_addon_runemaking_kdf_circ2": {
+    "page": "Księga runiczna Magów Ognia (2. krąg)",
+    "file": "Księga 3 G2 ikona.png",
+    "code": "ItWr_Addon_Runemaking_KdF_Circ2",
+    "revision": 576392
+  },
+  "item_g2nk_itwr_addon_runemaking_kdf_circ3": {
+    "page": "Księga runiczna Magów Ognia (3. krąg)",
+    "file": "Księga 3 G2 ikona.png",
+    "code": "ItWr_Addon_Runemaking_KdF_Circ3",
+    "revision": 576397
+  },
+  "item_g2nk_itwr_addon_runemaking_kdf_circ4": {
+    "page": "Księga runiczna Magów Ognia (4. krąg)",
+    "file": "Księga 3 G2 ikona.png",
+    "code": "ItWr_Addon_Runemaking_KdF_Circ4",
+    "revision": 576394
+  },
+  "item_g2nk_itwr_addon_runemaking_kdf_circ5": {
+    "page": "Księga runiczna Magów Ognia (5. krąg)",
+    "file": "Księga 3 G2 ikona.png",
+    "code": "ItWr_Addon_Runemaking_KdF_Circ5",
+    "revision": 576395
+  },
+  "item_g2nk_itwr_addon_runemaking_kdf_circ6": {
+    "page": "Księga runiczna Magów Ognia (6. krąg)",
+    "file": "Księga 3 G2 ikona.png",
+    "code": "ItWr_Addon_Runemaking_KdF_Circ6",
+    "revision": 576396
+  },
+  "item_g2nk_itwr_addon_runemaking_kdw_circ1": {
+    "page": "Księga runiczna Magów Wody",
+    "file": "Księga 4 G2 ikona.png",
+    "code": "ItWr_Addon_Runemaking_KdW_Circ1",
+    "revision": 581875
+  },
+  "item_g2nk_itwr_addon_runemaking_kdw_circ2": {
+    "page": "Księga runiczna Magów Wody",
+    "file": "Księga 4 G2 ikona.png",
+    "code": "ItWr_Addon_Runemaking_KdW_Circ2",
+    "revision": 581875
+  },
+  "item_g2nk_itwr_addon_runemaking_kdw_circ3": {
+    "page": "Księga runiczna Magów Wody",
+    "file": "Księga 4 G2 ikona.png",
+    "code": "ItWr_Addon_Runemaking_KdW_Circ3",
+    "revision": 581875
+  },
+  "item_g2nk_itwr_addon_runemaking_kdw_circ4": {
+    "page": "Księga runiczna Magów Wody",
+    "file": "Księga 4 G2 ikona.png",
+    "code": "ItWr_Addon_Runemaking_KdW_Circ4",
+    "revision": 581875
+  },
+  "item_g2nk_itwr_addon_runemaking_kdw_circ5": {
+    "page": "Księga runiczna Magów Wody",
+    "file": "Księga 4 G2 ikona.png",
+    "code": "ItWr_Addon_Runemaking_KdW_Circ5",
+    "revision": 581875
+  },
+  "item_g2nk_itwr_addon_runemaking_kdw_circ6": {
+    "page": "Księga runiczna Magów Wody",
+    "file": "Księga 4 G2 ikona.png",
+    "code": "ItWr_Addon_Runemaking_KdW_Circ6",
+    "revision": 581875
   },
   "item_g2nk_itwr_addon_summonancientghost": {
     "page": "Przywołanie Quarhodrona",
@@ -3076,6 +4318,12 @@
     "file": "List otwarty G2 ikona.png",
     "code": "ItWr_Addon_William_01",
     "revision": 534572
+  },
+  "item_g2nk_itwr_astronomy_mis": {
+    "page": "Boska moc gwiazd",
+    "file": "Księga 2 G2 ikona.png",
+    "code": "ItWr_Astronomy_Mis",
+    "revision": 561963
   },
   "item_g2nk_itwr_babosdocs_mis": {
     "page": "Zwitek papierów",
@@ -3131,6 +4379,12 @@
     "code": "ItWr_Canthars_Komprobrief_Mis",
     "revision": 576574
   },
+  "item_g2nk_itwr_corneliustagebuch_mis": {
+    "page": "Dziennik Corneliusa",
+    "file": "Księga 1 G2 ikona.png",
+    "code": "ItWr_CorneliusTagebuch_Mis",
+    "revision": 553227
+  },
   "item_g2nk_itwr_crsbowstoneplate1_addon": {
     "page": "Kamienna tablica kuszników I",
     "file": "Kamienna tablica walki bronią jednoręczną (ikona) (GIINK).png",
@@ -3173,11 +4427,23 @@
     "code": "ItWr_DexStoneplate3_Addon",
     "revision": 585450
   },
+  "item_g2nk_itwr_diary_blacknovice_mis": {
+    "page": "Dziennik ucznia czarnego maga",
+    "file": "Księga 4 G2 ikona.png",
+    "code": "ItWr_Diary_BlackNovice_Mis",
+    "revision": 561970
+  },
   "item_g2nk_itwr_diegosletter_mis": {
     "page": "List Diega do Gerbrandta",
     "file": "List otwarty G2 ikona.png",
     "code": "ItWr_DiegosLetter_Mis",
     "revision": 575705
+  },
+  "item_g2nk_itwr_einhandbuch": {
+    "page": "Kunszt obronny południowców",
+    "file": "Księga 4 G2 ikona.png",
+    "code": "ItWr_EinhandBuch",
+    "revision": 576707
   },
   "item_g2nk_itwr_forgedshipletter_mis": {
     "page": "Akt okrętowy",
@@ -3190,6 +4456,18 @@
     "file": "Zamknięty list GII ico.png",
     "code": "ItWr_GilbertLetter",
     "revision": 576583
+  },
+  "item_g2nk_itwr_hallsofirdorath_mis": {
+    "page": "Dwór Irdorath (księga)",
+    "file": "Księga 5 G2 ikona.png",
+    "code": "ItWr_HallsofIrdorath_Mis",
+    "revision": 553404
+  },
+  "item_g2nk_itwr_hallsofirdorath_open_mis": {
+    "page": "Dwór Irdorath (księga)",
+    "file": "Księga 5 G2 ikona.png",
+    "code": "ItWr_HallsofIrdorath_Open_Mis",
+    "revision": 553404
   },
   "item_g2nk_itwr_halvormessage": {
     "page": "Śmierdząca notatka",
@@ -3395,6 +4673,12 @@
     "code": "ItWr_Passierschein",
     "revision": 575463
   },
+  "item_g2nk_itwr_permissiontowearinnoseye_mis": {
+    "page": "List polecający dla Pyrokara",
+    "file": "List otwarty G2 ikona.png",
+    "code": "ItWr_PermissionToWearInnosEye_Mis",
+    "revision": 576576
+  },
   "item_g2nk_itwr_pfandbrief_mis": {
     "page": "Weksel",
     "file": "Zamknięty list GII ico.png",
@@ -3419,6 +4703,12 @@
     "code": "ItWr_RavensKidnappermission_Addon",
     "revision": 576379
   },
+  "item_g2nk_itwr_rezept_megadrink_mis": {
+    "page": "Receptura Embarla Firgasto",
+    "file": "List otwarty G2 ikona.png",
+    "code": "ItWr_Rezept_MegaDrink_Mis",
+    "revision": 576578
+  },
   "item_g2nk_itwr_richterkomprobrief_mis": {
     "page": "Zlecenie sędziego",
     "file": "Zamknięty list GII ico.png",
@@ -3430,6 +4720,12 @@
     "file": "Zamknięty list GII ico.png",
     "code": "ItWr_SaturasFirstMessage_Addon",
     "revision": 575063
+  },
+  "item_g2nk_itwr_schuldenbuch": {
+    "page": "Księga długów Lehmara",
+    "file": "Księga 5 G2 ikona.png",
+    "code": "ItWr_Schuldenbuch",
+    "revision": 576355
   },
   "item_g2nk_itwr_seamap_irdorath": {
     "page": "Mapa morska wyspy Irdorath",
@@ -3521,6 +4817,18 @@
     "code": "ItWr_VatrasMessage_Open",
     "revision": 576584
   },
+  "item_g2nk_itwr_vinoskellergeister_mis": {
+    "page": "Duch wina",
+    "file": "Księga 5 G2 ikona.png",
+    "code": "ItWr_VinosKellergeister_Mis",
+    "revision": 553262
+  },
+  "item_g2nk_itwr_xardasbookforpyrokar_mis": {
+    "page": "Dwór Irdorath (księga)",
+    "file": "Księga 5 G2 ikona.png",
+    "code": "ItWr_XardasBookForPyrokar_Mis",
+    "revision": 553404
+  },
   "item_g2nk_itwr_xardasermahnungfueridioten_mis": {
     "page": "List ostrzegawczy Xardasa",
     "file": "Zamknięty list GII ico.png",
@@ -3533,11 +4841,23 @@
     "code": "ItWr_XardasLetterToOpenBook_Mis",
     "revision": 540570
   },
+  "item_g2nk_itwr_xardasseamapbook_mis": {
+    "page": "Zakurzona księga",
+    "file": "Księga 1 G2 ikona.png",
+    "code": "ItWr_XardasSeamapBook_Mis",
+    "revision": 576386
+  },
   "item_g2nk_itwr_zugbruecke_mis": {
     "page": "List Archola",
     "file": "List otwarty G2 ikona.png",
     "code": "ItWr_Zugbruecke_Mis",
     "revision": 576440
+  },
+  "item_g2nk_itwr_zweihandbuch": {
+    "page": "Bloki dwuręczne",
+    "file": "Księga 3 G2 ikona.png",
+    "code": "ItWr_Zweihandbuch",
+    "revision": 576709
   },
   "item_g2nk_j1": {
     "page": "JOLY Storyhelpletter",
