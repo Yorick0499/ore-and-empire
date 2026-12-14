@@ -215,6 +215,8 @@ def inventory_view(request):
     player_inventory=Paginator(player_inventory.order_by("blueprint__kind","blueprint__name","pk"),24).get_page(request.GET.get("page"))
     equipped_weapon = OwnedItem.objects.filter(owner=profile, is_equipped=True, equipped_slot="weapon").first()
     from .enhancements import QUALITY_RANKS, FORGE_STEPS
+    from .equipment import jewelry_set_summary
+    equipped_items = list(profile.inventory.filter(is_equipped=True).select_related("blueprint"))
     return render(
         request,
         "characters/inventory.html",
@@ -227,7 +229,8 @@ def inventory_view(request):
             "item_kinds":[(k,ItemBluePrint(kind=k).kind_name) for k,_ in ItemBluePrint._meta.get_field("kind").choices],
             "request_key":uuid4(),
             "dust_count":profile.inventory.filter(blueprint__catalog_key="rune-dust",is_market_listed=False).aggregate(total=Sum("quantity"))["total"] or 0,
-            "equipped_items": profile.inventory.filter(is_equipped=True).select_related("blueprint"),
+            "equipped_items": equipped_items,
+            "active_jewelry_sets": jewelry_set_summary(equipped_items),
             "battles": profile.battles.all()[:10],
         },
     )

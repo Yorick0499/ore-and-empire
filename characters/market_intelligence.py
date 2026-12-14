@@ -7,13 +7,16 @@ from statistics import median
 from django.db import connection
 from django.utils import timezone
 from .models import PlayerProfile,OwnedItem,ItemBluePrint,MarketTrade,CraftRecipe
-from .equipment import allowed
+from .equipment import allowed,jewelry_set_bonuses
 from .market_availability import available_seller
 
 _cache={}
 def invalidate(world_id):
     _cache.clear()
 def usable(p,b):return allowed(p,b) and p.strength>=b.required_strength and p.dexterity>=b.required_dexterity
+def _bonus_score(p,s):
+    magic=bool(p.prepared_magic_id or p.magic_skill)
+    return s.get('weapon_prot',0)*3+s.get('arrow_prot',0)+s.get('fire_prot',0)+2*s.get('magic_prot',0)+s.get('life_bonus',0)//2+s.get('mana_bonus',0)*(2 if magic else 0)+s.get('strength_bonus',0)*(1 if magic else 3)+s.get('dexterity_bonus',0)*(3 if p.dexterity>p.strength else 0)
 def score(p,item):
     b=item.blueprint if isinstance(item,OwnedItem) else item
     from .enhancements import STAT_FIELDS
@@ -21,9 +24,79 @@ def score(p,item):
     if b.kind=='weapon':
         attribute='dexterity' if b.weapon_type in {'bow','crossbow'} else 'strength'
         return (getattr(p,attribute)+s[attribute+'_bonus']+s['damage'])*(100+getattr(p,b.weapon_type+'_skill'))//100
-    magic=bool(p.prepared_magic_id or p.magic_skill)
-    return s['weapon_prot']*3+s['arrow_prot']+s['fire_prot']+2*s['magic_prot']+s['life_bonus']//2+s['mana_bonus']*(2 if magic else 0)+s['strength_bonus']*(1 if magic else 3)+s['dexterity_bonus']*(3 if p.dexterity>p.strength else 0)
+    return _bonus_score(p,s)
 def fists(p):return p.strength*(100+p.onehand_skill)//100
+
+
+def jewelry_loadout_score(p, items):
+    return sum(score(p, item) for item in items) + _bonus_score(p, jewelry_set_bonuses(items))
+
+
+def _is_jewelry_set_item(item):
+    bp = item.blueprint if isinstance(item, OwnedItem) else item
+    return bool((bp.original_stats or {}).get('browser_jewelry_set'))
+
+
+def best_jewelry_loadout(p, items):
+    """Best amulet + up to 2 rings considering distinct-piece jewelry set bonuses."""
+    amulets = [i for i in items if (i.blueprint.kind if isinstance(i, OwnedItem) else i.kind) == 'amulet']
+    rings = [i for i in items if (i.blueprint.kind if isinstance(i, OwnedItem) else i.kind) == 'ring']
+
+    def _order(item):
+        return (score(p, item), bool(getattr(item, 'is_equipped', False)), -(getattr(item, 'pk', 0) or 0))
+
+    def _prune(pool, plain_limit):
+        ordered = sorted(pool, key=_order, reverse=True)
+        chosen, seen_set_keys, plain = [], set(), 0
+        for entry in ordered:
+            bp = entry.blueprint if isinstance(entry, OwnedItem) else entry
+            if _is_jewelry_set_item(entry):
+                if bp.catalog_key not in seen_set_keys:
+                    seen_set_keys.add(bp.catalog_key)
+                    chosen.append(entry)
+            elif plain < plain_limit:
+                plain += 1
+                chosen.append(entry)
+        return chosen
+
+    amulet_choices = [()] + [(a,) for a in _prune(amulets, 2)]
+    ring_pool = _prune(rings, 2)
+    ring_choices = [()] + [(r,) for r in ring_pool] + [
+        (ring_pool[i], ring_pool[j]) for i in range(len(ring_pool)) for j in range(i + 1, len(ring_pool))
+    ]
+    best_combo = ()
+    best_rank = (-1, -1, 0)
+    for a_part in amulet_choices:
+        for r_part in ring_choices:
+            combo = a_part + r_part
+            rank = (
+                jewelry_loadout_score(p, combo),
+                sum(1 for x in combo if getattr(x, 'is_equipped', False)),
+                -sum(getattr(x, 'pk', 0) or 0 for x in combo),
+            )
+            if rank > best_rank:
+                best_rank = rank
+                best_combo = combo
+    return best_combo, max(0, best_rank[0])
+
+
+def best_jewelry_equip(p, equipped_jewelry, candidate):
+    """Return (score_gain, target_slot) for equipping a ring/amulet with set bonuses."""
+    kind = candidate.blueprint.kind
+    current = jewelry_loadout_score(p, equipped_jewelry.values())
+    if kind == 'amulet':
+        slots = ['amulet']
+    else:
+        empty = [s for s in ('ring1', 'ring2') if s not in equipped_jewelry]
+        slots = [empty[0]] if empty else ['ring1', 'ring2']
+    best_gain, best_slot = None, None
+    for slot in slots:
+        after = {k: v for k, v in equipped_jewelry.items() if v.pk != candidate.pk}
+        after[slot] = candidate
+        gain = jewelry_loadout_score(p, after.values()) - current
+        if best_gain is None or gain > best_gain:
+            best_gain, best_slot = gain, slot
+    return best_gain or 0, best_slot
 
 def restorative_reserves(profile, items):
     from .consumables import potential
@@ -39,6 +112,10 @@ def restorative_reserves(profile, items):
 
 def retention(p,items,reserved=()):
     keep={i.pk for i in items if i.is_equipped or i.is_protected or i.pk==p.prepared_magic_id or i.blueprint_id in reserved or not i.blueprint.tradeable or i.blueprint.catalog_key=='rune-dust'}
+    usable_jewelry = [i for i in items if i.blueprint.kind in {'amulet','ring'} and usable(p,i.blueprint)]
+    if any(_is_jewelry_set_item(i) for i in usable_jewelry):
+        best_combo, _ = best_jewelry_loadout(p, usable_jewelry)
+        keep.update(i.pk for i in best_combo)
     for kind,slots in [('weapon',1),('armor',1),('amulet',1),('belt',1),('ring',2)]:
         choices=sorted((i for i in items if i.blueprint.kind==kind and usable(p,i.blueprint)),key=lambda i:(score(p,i),i.is_equipped,-i.pk),reverse=True)
         keep.update(i.pk for i in choices[:slots])
@@ -96,6 +173,16 @@ class MarketState:
         if not usable(p,b):return 0
         held=[x for x in self.items[p.pk] if not x.is_market_listed]
         if b.equippable:
+            if b.kind in {'amulet','ring'}:
+                held_jewelry = [x for x in self.items[p.pk] if x.blueprint.kind in {'amulet','ring'} and usable(p, x.blueprint)]
+                if _is_jewelry_set_item(b) or any(_is_jewelry_set_item(x) for x in held_jewelry):
+                    _, before_score = best_jewelry_loadout(p, held_jewelry)
+                    _, after_score = best_jewelry_loadout(p, held_jewelry + [i])
+                    same_kind_count = sum(1 for x in held_jewelry if x.blueprint.kind == b.kind)
+                    slots = 2 if b.kind == 'ring' else 1
+                    if same_kind_count < slots:
+                        return int(after_score > before_score)
+                    return int(after_score - before_score >= max(5, before_score // 20))
             values=sorted((self.value(p,x) for x in self.items[p.pk] if x.blueprint.kind==b.kind and usable(p,x.blueprint)),reverse=True)
             slots=2 if b.kind=='ring' else 1
             if b.kind != 'weapon' and len(values) < slots:

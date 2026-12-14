@@ -6,7 +6,7 @@ Aktualny rejestr grafik i źródeł. Priorytet obecnej biblioteki to **broń/prz
 
 `characters/static/characters/gothicpedia.json` zapisuje grę, typ, plik lokalny, stronę i rewizję źródła, oryginalny URL, MIME, wymiary, SHA-256 i informacje o prawach. Powtarzające się modele współdzielą pliki. Liczba przypisań nie jest liczbą unikalnych obrazów. Źródła widać na kartach i `/zrodla/`.
 
-G1 ma 522 tożsamości przedmiotów z lokalną ilustracją, w tym jawne modele kategorii dla wpisów technicznych. Dane NK (paczka v2) mają 877 tożsamości: 869 dopasowań źródłowych i 8 archiwalnych wariantów z oznaczoną ilustracją kategorii. Wszystkie 192 aktywne wzory kupca NK i 85 kodów istot mają lokalną grafikę; referencyjne przyzwania nie stają się przez to działającym czarem. Aktualne liczby całego manifestu ustala `validate_content`, nie dawne 632/670 wpisów z etapów G1/Khorinis.
+G1 ma 522 tożsamości przedmiotów z lokalną ilustracją, w tym jawne modele kategorii dla wpisów technicznych. Dane NK (paczka v3) mają 877 tożsamości: 869 dopasowań źródłowych i 8 archiwalnych wariantów z oznaczoną ilustracją kategorii. Wszystkie 201 aktywnych wzorów kupca NK (w tym 3 komplety ozdób Jarkendaru) i 85 kodów istot mają lokalną grafikę; referencyjne przyzwania nie stają się przez to działającym czarem. Aktualne liczby całego manifestu ustala `validate_content`, nie dawne 632/670 wpisów z etapów G1/Khorinis.
 
 Lokacje i bossowie są objęte walidacją użytych kluczy, nie tylko listą kodów źródłowych. `gothic2-location-art.json` wskazuje zdjęcia terenów, m.in. portalu, kopalni, bagna, Esmeraldy i krypty Inubisa. Gdy brak osobnego modelu odmiany/gatunek jest wspólny, podpis ujawnia zastępstwo. [Szczegóły NK i wyjątki](GOTHIC_II_CONTENT.md).
 

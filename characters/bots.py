@@ -469,18 +469,31 @@ def tick_bot(profile, policy=None, *, lease=None, force_active=False):
     spare = [item for item in inventory if not item.is_market_listed and not item.is_equipped
              and item.pk != profile.prepared_magic_id and item.blueprint_id not in market_reserved
              and item.pk not in craft_stacks and item.blueprint.catalog_key != 'rune-dust']
-    from .market_intelligence import state,sale_candidate,retention,score,usable,fists
+    from .market_intelligence import state,sale_candidate,retention,score,usable,fists,best_jewelry_equip
     market=state(profile.world_id)
     retained = retention(profile, inventory, market_reserved) | craft_stacks.keys()
     item = sale_candidate(profile, inventory, market_reserved, market, craft_reserves=craft_reserves)
     equipment=None
+    equipment_slot=None
+    equipped_jewelry={i.equipped_slot:i for i in inventory if i.is_equipped and i.equipped_slot in {'amulet','ring1','ring2'}}
+    best_jewelry=(0,None,None)
     for candidate in sorted(spare,key=lambda i:score(profile,i),reverse=True):
         if not candidate.blueprint.equippable or not usable(profile,candidate.blueprint):continue
+        if candidate.blueprint.kind in {'amulet','ring'}:
+            gain,target_slot=best_jewelry_equip(profile,equipped_jewelry,candidate)
+            empty_slot=target_slot not in equipped_jewelry
+            if (empty_slot and gain>=0) or gain>0:
+                rank=(gain,score(profile,candidate),-candidate.pk)
+                if best_jewelry[1] is None or rank>(best_jewelry[0],score(profile,best_jewelry[1]),-best_jewelry[1].pk):
+                    best_jewelry=(gain,candidate,target_slot)
+            continue
         worn=[i for i in inventory if i.is_equipped and i.blueprint.kind==candidate.blueprint.kind]
-        slots=2 if candidate.blueprint.kind=='ring' else 1
+        slots=1
         baseline=min((score(profile,i) for i in worn),default=fists(profile) if candidate.blueprint.kind=='weapon' else 0)
         if (len(worn)<slots and candidate.blueprint.kind!='weapon') or score(profile,candidate)>baseline:
             equipment=candidate;break
+    if equipment is None and best_jewelry[1] is not None:
+        equipment,equipment_slot=best_jewelry[1],best_jewelry[2]
     from .economic_ledger import refills_remaining
     energy_refills_left = refills_remaining(profile)
     from .consumables import restoration
@@ -947,8 +960,7 @@ def tick_bot(profile, policy=None, *, lease=None, force_active=False):
             from .weapon_finance import finance
             success=finance(profile,obs.finance_old_id,target,obs.finance_price)
         elif action == "equip" and equipment and target == equipment.pk:
-            worn=sorted((i for i in inventory if i.is_equipped and i.blueprint.kind==equipment.blueprint.kind),key=lambda i:score(profile,i))
-            slot=worn[0].equipped_slot if equipment.blueprint.kind=="ring" and len(worn)==2 else None
+            slot=equipment_slot if equipment.blueprint.kind=="ring" else None
             success = game.equip_item(profile, equipment,slot=slot)
         elif action == "consume" and consumable and target == consumable.pk:
             success = game.use_item(profile, consumable)

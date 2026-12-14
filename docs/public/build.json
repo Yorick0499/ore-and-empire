@@ -7,8 +7,8 @@
   "chapters": 53,
   "screenshots": 86,
   "reports": 53,
-  "html_bytes": 49187086,
-  "sha256": "3a2f2c45fa2441fd584e3e8357a44777b4413f84a99f2fff2fab936a404a1ef8",
+  "html_bytes": 49189194,
+  "sha256": "af20741a1f5d916a2a4b86315ea3729f61d8bb8b54353dbf43e77b00a1d9d52f",
   "offline": true,
   "source_files": [
     "docs/public/OPERATOR_GUIDE.md",
