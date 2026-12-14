@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "game": "GOTHIC_II_NK",
-  "version": 2,
+  "version": 3,
   "source": "Lista kodów do Gothic II: Noc Kruka",
   "source_revision": 587356,
   "items": [
@@ -360,19 +360,37 @@
         "source_section": "Amulety i pierścienie",
         "verification_scope": "Strict scalar facts from an unambiguous code-matched infobox; not all mechanics.",
         "browser_gate": "jarkendar",
-        "runtime_supported": false,
+        "runtime_supported": true,
         "technical": false,
         "value": 800,
-        "reference_only_reason": "Unresolved source variant or unsupported effects/category; not merchant stock.",
-        "browser_description": "Ozdoba lub talizman z warsztatów złotników i dawnych ruin; obecnie wyłącznie jako zapis referencyjny poza zwykłym handlem."
+        "browser_description": "Amulet dawnej kasty uzdrowicieli z Jarkendaru (+40 życia); komplet z dwoma pierścieniami daje łącznie +160 punktów życia.",
+        "life_bonus": 40,
+        "browser_jewelry_set": {
+          "key": "healer",
+          "label": "Komplet uzdrowiciela",
+          "piece": "amulet",
+          "stat": "life_bonus",
+          "members": [
+            "g2nk-itam_addon_health",
+            "g2nk-itri_addon_health_01",
+            "g2nk-itri_addon_health_02"
+          ],
+          "bonuses": {
+            "2": 20,
+            "3": 80
+          }
+        },
+        "reviewed_variant": "Gothic II: Noc Kruka (komplet uzdrowiciela)",
+        "browser_price": 1600
       },
-      "merchant": false,
+      "merchant": true,
       "tradeable": true,
       "stackable": false,
-      "base_value": 0,
-      "min_level": 0,
+      "base_value": 1600,
+      "min_level": 15,
       "min_camp_tier": 0,
-      "art_key": "item_g2nk_itam_addon_health"
+      "art_key": "item_g2nk_itam_addon_health",
+      "life_bonus": 40
     },
     {
       "key": "g2nk-itam_addon_mana",
@@ -390,19 +408,37 @@
         "source_section": "Amulety i pierścienie",
         "verification_scope": "Strict scalar facts from an unambiguous code-matched infobox; not all mechanics.",
         "browser_gate": "jarkendar",
-        "runtime_supported": false,
+        "runtime_supported": true,
         "technical": false,
         "value": 2000,
-        "reference_only_reason": "Unresolved source variant or unsupported effects/category; not merchant stock.",
-        "browser_description": "Ozdoba lub talizman z warsztatów złotników i dawnych ruin; obecnie wyłącznie jako zapis referencyjny poza zwykłym handlem."
+        "browser_description": "Amulet dawnej kasty kapłanów z Jarkendaru (+10 many); z pierścieniami kompletu powiększa zasób mocy do +40.",
+        "mana_bonus": 10,
+        "browser_jewelry_set": {
+          "key": "priest",
+          "label": "Komplet kapłana",
+          "piece": "amulet",
+          "stat": "mana_bonus",
+          "members": [
+            "g2nk-itam_addon_mana",
+            "g2nk-itri_addon_mana_01",
+            "g2nk-itri_addon_mana_02"
+          ],
+          "bonuses": {
+            "2": 5,
+            "3": 20
+          }
+        },
+        "reviewed_variant": "Gothic II: Noc Kruka (komplet kapłana)",
+        "browser_price": 2000
       },
-      "merchant": false,
+      "merchant": true,
       "tradeable": true,
       "stackable": false,
-      "base_value": 0,
-      "min_level": 0,
+      "base_value": 2000,
+      "min_level": 15,
       "min_camp_tier": 0,
-      "art_key": "item_g2nk_itam_addon_mana"
+      "art_key": "item_g2nk_itam_addon_mana",
+      "mana_bonus": 10
     },
     {
       "key": "g2nk-itam_addon_str",
@@ -420,19 +456,37 @@
         "source_section": "Amulety i pierścienie",
         "verification_scope": "Strict scalar facts from an unambiguous code-matched infobox; not all mechanics.",
         "browser_gate": "jarkendar",
-        "runtime_supported": false,
+        "runtime_supported": true,
         "technical": false,
         "value": 1000,
-        "reference_only_reason": "Unresolved source variant or unsupported effects/category; not merchant stock.",
-        "browser_description": "Ozdoba lub talizman z warsztatów złotników i dawnych ruin; obecnie wyłącznie jako zapis referencyjny poza zwykłym handlem."
+        "browser_description": "Amulet dawnej kasty wojowników z Jarkendaru (+10 ochrony przed bronią); z innymi elementami kompletu wzmacnia osłonę do +40.",
+        "weapon_prot": 10,
+        "browser_jewelry_set": {
+          "key": "warrior",
+          "label": "Komplet wojownika",
+          "piece": "amulet",
+          "stat": "weapon_prot",
+          "members": [
+            "g2nk-itam_addon_str",
+            "g2nk-itri_addon_str_01",
+            "g2nk-itri_addon_str_02"
+          ],
+          "bonuses": {
+            "2": 5,
+            "3": 20
+          }
+        },
+        "reviewed_variant": "Gothic II: Noc Kruka (komplet wojownika)",
+        "browser_price": 1200
       },
-      "merchant": false,
+      "merchant": true,
       "tradeable": true,
       "stackable": false,
-      "base_value": 0,
-      "min_level": 0,
+      "base_value": 1200,
+      "min_level": 15,
       "min_camp_tier": 0,
-      "art_key": "item_g2nk_itam_addon_str"
+      "art_key": "item_g2nk_itam_addon_str",
+      "weapon_prot": 10
     },
     {
       "key": "g2nk-itam_addon_wispdetector",
@@ -17592,19 +17646,37 @@
         "source_section": "Amulety i pierścienie",
         "verification_scope": "Strict scalar facts from an unambiguous code-matched infobox; not all mechanics.",
         "browser_gate": "jarkendar",
-        "runtime_supported": false,
+        "runtime_supported": true,
         "technical": false,
         "value": 400,
-        "reference_only_reason": "Unresolved source variant or unsupported effects/category; not merchant stock.",
-        "browser_description": "Ozdoba lub talizman z warsztatów złotników i dawnych ruin; obecnie wyłącznie jako zapis referencyjny poza zwykłym handlem."
+        "browser_description": "Pierwszy pierścień kompletu uzdrowiciela z Jarkendaru (+20 życia); łączy się z drugim pierścieniem i amuletem kasty.",
+        "life_bonus": 20,
+        "browser_jewelry_set": {
+          "key": "healer",
+          "label": "Komplet uzdrowiciela",
+          "piece": "pierścień I",
+          "stat": "life_bonus",
+          "members": [
+            "g2nk-itam_addon_health",
+            "g2nk-itri_addon_health_01",
+            "g2nk-itri_addon_health_02"
+          ],
+          "bonuses": {
+            "2": 20,
+            "3": 80
+          }
+        },
+        "reviewed_variant": "Gothic II: Noc Kruka (komplet uzdrowiciela)",
+        "browser_price": 800
       },
-      "merchant": false,
+      "merchant": true,
       "tradeable": true,
       "stackable": false,
-      "base_value": 0,
-      "min_level": 0,
+      "base_value": 800,
+      "min_level": 15,
       "min_camp_tier": 0,
-      "art_key": "item_g2nk_itri_addon_health_01"
+      "art_key": "item_g2nk_itri_addon_health_01",
+      "life_bonus": 20
     },
     {
       "key": "g2nk-itri_addon_health_02",
@@ -17622,19 +17694,37 @@
         "source_section": "Amulety i pierścienie",
         "verification_scope": "Strict scalar facts from an unambiguous code-matched infobox; not all mechanics.",
         "browser_gate": "jarkendar",
-        "runtime_supported": false,
+        "runtime_supported": true,
         "technical": false,
         "value": 400,
-        "reference_only_reason": "Unresolved source variant or unsupported effects/category; not merchant stock.",
-        "browser_description": "Ozdoba lub talizman z warsztatów złotników i dawnych ruin; obecnie wyłącznie jako zapis referencyjny poza zwykłym handlem."
+        "browser_description": "Drugi pierścień kompletu uzdrowiciela z Jarkendaru (+20 życia); łączy się z pierwszym pierścieniem i amuletem kasty.",
+        "life_bonus": 20,
+        "browser_jewelry_set": {
+          "key": "healer",
+          "label": "Komplet uzdrowiciela",
+          "piece": "pierścień II",
+          "stat": "life_bonus",
+          "members": [
+            "g2nk-itam_addon_health",
+            "g2nk-itri_addon_health_01",
+            "g2nk-itri_addon_health_02"
+          ],
+          "bonuses": {
+            "2": 20,
+            "3": 80
+          }
+        },
+        "reviewed_variant": "Gothic II: Noc Kruka (komplet uzdrowiciela)",
+        "browser_price": 800
       },
-      "merchant": false,
+      "merchant": true,
       "tradeable": true,
       "stackable": false,
-      "base_value": 0,
-      "min_level": 0,
+      "base_value": 800,
+      "min_level": 15,
       "min_camp_tier": 0,
-      "art_key": "item_g2nk_itri_addon_health_02"
+      "art_key": "item_g2nk_itri_addon_health_02",
+      "life_bonus": 20
     },
     {
       "key": "g2nk-itri_addon_mana_01",
@@ -17652,19 +17742,37 @@
         "source_section": "Amulety i pierścienie",
         "verification_scope": "Strict scalar facts from an unambiguous code-matched infobox; not all mechanics.",
         "browser_gate": "jarkendar",
-        "runtime_supported": false,
+        "runtime_supported": true,
         "technical": false,
         "value": 1000,
-        "reference_only_reason": "Unresolved source variant or unsupported effects/category; not merchant stock.",
-        "browser_description": "Ozdoba lub talizman z warsztatów złotników i dawnych ruin; obecnie wyłącznie jako zapis referencyjny poza zwykłym handlem."
+        "browser_description": "Pierwszy pierścień kompletu kapłana z ruin Jarkendaru (+5 many); w zestawie z pozostałymi elementami potęguje manę.",
+        "mana_bonus": 5,
+        "browser_jewelry_set": {
+          "key": "priest",
+          "label": "Komplet kapłana",
+          "piece": "pierścień I",
+          "stat": "mana_bonus",
+          "members": [
+            "g2nk-itam_addon_mana",
+            "g2nk-itri_addon_mana_01",
+            "g2nk-itri_addon_mana_02"
+          ],
+          "bonuses": {
+            "2": 5,
+            "3": 20
+          }
+        },
+        "reviewed_variant": "Gothic II: Noc Kruka (komplet kapłana)",
+        "browser_price": 1000
       },
-      "merchant": false,
+      "merchant": true,
       "tradeable": true,
       "stackable": false,
-      "base_value": 0,
-      "min_level": 0,
+      "base_value": 1000,
+      "min_level": 15,
       "min_camp_tier": 0,
-      "art_key": "item_g2nk_itri_addon_mana_01"
+      "art_key": "item_g2nk_itri_addon_mana_01",
+      "mana_bonus": 5
     },
     {
       "key": "g2nk-itri_addon_mana_02",
@@ -17682,19 +17790,37 @@
         "source_section": "Amulety i pierścienie",
         "verification_scope": "Strict scalar facts from an unambiguous code-matched infobox; not all mechanics.",
         "browser_gate": "jarkendar",
-        "runtime_supported": false,
+        "runtime_supported": true,
         "technical": false,
         "value": 1000,
-        "reference_only_reason": "Unresolved source variant or unsupported effects/category; not merchant stock.",
-        "browser_description": "Ozdoba lub talizman z warsztatów złotników i dawnych ruin; obecnie wyłącznie jako zapis referencyjny poza zwykłym handlem."
+        "browser_description": "Drugi pierścień kompletu kapłana z ruin Jarkendaru (+5 many); w zestawie z pozostałymi elementami potęguje manę.",
+        "mana_bonus": 5,
+        "browser_jewelry_set": {
+          "key": "priest",
+          "label": "Komplet kapłana",
+          "piece": "pierścień II",
+          "stat": "mana_bonus",
+          "members": [
+            "g2nk-itam_addon_mana",
+            "g2nk-itri_addon_mana_01",
+            "g2nk-itri_addon_mana_02"
+          ],
+          "bonuses": {
+            "2": 5,
+            "3": 20
+          }
+        },
+        "reviewed_variant": "Gothic II: Noc Kruka (komplet kapłana)",
+        "browser_price": 1000
       },
-      "merchant": false,
+      "merchant": true,
       "tradeable": true,
       "stackable": false,
-      "base_value": 0,
-      "min_level": 0,
+      "base_value": 1000,
+      "min_level": 15,
       "min_camp_tier": 0,
-      "art_key": "item_g2nk_itri_addon_mana_02"
+      "art_key": "item_g2nk_itri_addon_mana_02",
+      "mana_bonus": 5
     },
     {
       "key": "g2nk-itri_addon_morgansring_mission",
@@ -17742,19 +17868,37 @@
         "source_section": "Amulety i pierścienie",
         "verification_scope": "Strict scalar facts from an unambiguous code-matched infobox; not all mechanics.",
         "browser_gate": "jarkendar",
-        "runtime_supported": false,
+        "runtime_supported": true,
         "technical": false,
         "value": 500,
-        "reference_only_reason": "Unresolved source variant or unsupported effects/category; not merchant stock.",
-        "browser_description": "Ozdoba lub talizman z warsztatów złotników i dawnych ruin; obecnie wyłącznie jako zapis referencyjny poza zwykłym handlem."
+        "browser_description": "Pierwszy pierścień kompletu wojownika z ruin Jarkendaru (+5 ochrony przed bronią); łączy się z drugim pierścieniem i amuletem.",
+        "weapon_prot": 5,
+        "browser_jewelry_set": {
+          "key": "warrior",
+          "label": "Komplet wojownika",
+          "piece": "pierścień I",
+          "stat": "weapon_prot",
+          "members": [
+            "g2nk-itam_addon_str",
+            "g2nk-itri_addon_str_01",
+            "g2nk-itri_addon_str_02"
+          ],
+          "bonuses": {
+            "2": 5,
+            "3": 20
+          }
+        },
+        "reviewed_variant": "Gothic II: Noc Kruka (komplet wojownika)",
+        "browser_price": 800
       },
-      "merchant": false,
+      "merchant": true,
       "tradeable": true,
       "stackable": false,
-      "base_value": 0,
-      "min_level": 0,
+      "base_value": 800,
+      "min_level": 15,
       "min_camp_tier": 0,
-      "art_key": "item_g2nk_itri_addon_str_01"
+      "art_key": "item_g2nk_itri_addon_str_01",
+      "weapon_prot": 5
     },
     {
       "key": "g2nk-itri_addon_str_02",
@@ -17772,19 +17916,37 @@
         "source_section": "Amulety i pierścienie",
         "verification_scope": "Strict scalar facts from an unambiguous code-matched infobox; not all mechanics.",
         "browser_gate": "jarkendar",
-        "runtime_supported": false,
+        "runtime_supported": true,
         "technical": false,
         "value": 500,
-        "reference_only_reason": "Unresolved source variant or unsupported effects/category; not merchant stock.",
-        "browser_description": "Ozdoba lub talizman z warsztatów złotników i dawnych ruin; obecnie wyłącznie jako zapis referencyjny poza zwykłym handlem."
+        "browser_description": "Drugi pierścień kompletu wojownika z ruin Jarkendaru (+5 ochrony przed bronią); łączy się z pierwszym pierścieniem i amuletem.",
+        "weapon_prot": 5,
+        "browser_jewelry_set": {
+          "key": "warrior",
+          "label": "Komplet wojownika",
+          "piece": "pierścień II",
+          "stat": "weapon_prot",
+          "members": [
+            "g2nk-itam_addon_str",
+            "g2nk-itri_addon_str_01",
+            "g2nk-itri_addon_str_02"
+          ],
+          "bonuses": {
+            "2": 5,
+            "3": 20
+          }
+        },
+        "reviewed_variant": "Gothic II: Noc Kruka (komplet wojownika)",
+        "browser_price": 800
       },
-      "merchant": false,
+      "merchant": true,
       "tradeable": true,
       "stackable": false,
-      "base_value": 0,
-      "min_level": 0,
+      "base_value": 800,
+      "min_level": 15,
       "min_camp_tier": 0,
-      "art_key": "item_g2nk_itri_addon_str_02"
+      "art_key": "item_g2nk_itri_addon_str_02",
+      "weapon_prot": 5
     },
     {
       "key": "g2nk-itri_dex_01",

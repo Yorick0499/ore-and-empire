@@ -4,6 +4,12 @@ from .faction_choice import equipment_camp_allowed
 from .models import OwnedItem
 
 BONUSES = ('weapon_prot','arrow_prot','fire_prot','magic_prot','strength_bonus','dexterity_bonus','mana_bonus','life_bonus')
+JEWELRY_SLOTS = {'amulet','ring1','ring2'}
+STAT_LABELS = {
+    'damage':'Obrażenia broni', 'weapon_prot':'Ochrona przed bronią', 'arrow_prot':'Ochrona przed pociskami',
+    'fire_prot':'Ochrona przed ogniem', 'magic_prot':'Ochrona przed magią', 'strength_bonus':'Bonus siły',
+    'dexterity_bonus':'Bonus zręczności', 'mana_bonus':'Bonus many', 'life_bonus':'Bonus życia',
+}
 
 
 def replacement_slot(item, equipped, requested=None):
@@ -34,9 +40,16 @@ def compare_equipment(profile, item, requested=None):
         after=protection_set_bonus(item.blueprint.catalog_key if slot=='armor' else current_armor,item.blueprint if slot=='belt' else current_belt)
         for key in ('weapon_prot','arrow_prot','fire_prot','magic_prot'):
             old_stats[key]+=before;new_stats[key]+=after
-    labels = {'damage':'Obrażenia broni', 'weapon_prot':'Ochrona przed bronią', 'arrow_prot':'Ochrona przed pociskami',
-              'fire_prot':'Ochrona przed ogniem', 'magic_prot':'Ochrona przed magią', 'strength_bonus':'Bonus siły',
-              'dexterity_bonus':'Bonus zręczności', 'mana_bonus':'Bonus many', 'life_bonus':'Bonus życia'}
+    jewelry_sets=[]
+    if slot in JEWELRY_SLOTS:
+        before_sets=jewelry_set_bonuses(equipped.values())
+        after_equipped={k:v for k,v in equipped.items() if v.pk!=item.pk}
+        after_equipped[slot]=item
+        after_sets=jewelry_set_bonuses(after_equipped.values())
+        for key,value in before_sets.items():old_stats[key]+=value
+        for key,value in after_sets.items():new_stats[key]+=value
+        jewelry_sets=jewelry_set_summary(after_equipped.values())
+    labels = STAT_LABELS
     requirements = []
     if item.blueprint.source_game not in source_games(profile):requirements.append("Przedmiot pochodzi z innego świata.")
     bp = item.blueprint
@@ -62,6 +75,7 @@ def compare_equipment(profile, item, requested=None):
         requirements.append('Najpierw wycofaj ten egzemplarz z targu.')
     return {'slot':slot, 'slot_name':{'weapon':'Broń','armor':'Pancerz','amulet':'Amulet','ring1':'Pierścień I','ring2':'Pierścień II','belt':'Pas'}[slot],
             'old':old, 'requirements':requirements, 'can_equip':not requirements and not item.is_equipped,
+            'jewelry_sets':jewelry_sets,
             'rows':[{'label':labels[key], 'old':old_stats[key], 'new':new_stats[key],
                      'delta':new_stats[key]-old_stats[key], 'change':f'{new_stats[key]-old_stats[key]:+d}'} for key in STAT_FIELDS]}
 
@@ -71,6 +85,42 @@ def protection_set_bonus(armor,belt):
     if not isinstance(bonus,dict) or not isinstance(bonus.get('armor_keys'),list):return 0
     value=bonus.get('protection')
     return value if armor in bonus['armor_keys'] and type(value) is int and 0<=value<=20 else 0
+
+
+def jewelry_set_summary(items):
+    """Count distinct catalog identities per jewelry set; duplicate copies never stack."""
+    groups={}
+    for entry in items:
+        bp=entry.blueprint if hasattr(entry,'blueprint') else entry
+        if not bp or bp.kind not in {'amulet','ring'}:continue
+        spec=(bp.original_stats or {}).get('browser_jewelry_set')
+        if not isinstance(spec,dict):continue
+        set_key=spec.get('key');stat=spec.get('stat');members=spec.get('members');bonuses=spec.get('bonuses')
+        if not set_key or stat not in BONUSES or not isinstance(members,list) or bp.catalog_key not in members or not isinstance(bonuses,dict):continue
+        bucket=groups.setdefault(set_key,{'spec':spec,'keys':set()})
+        bucket['keys'].add(bp.catalog_key)
+    summary=[]
+    for set_key,bucket in groups.items():
+        spec=bucket['spec'];count=len(bucket['keys']);total=len(spec['members'])
+        raw=spec['bonuses'].get(str(count),0)
+        bonus=raw if type(raw) is int and 0<=raw<=200 else 0
+        next_count=count+1 if count<total else None
+        raw_next=spec['bonuses'].get(str(next_count)) if next_count else None
+        next_bonus=raw_next if type(raw_next) is int and 0<=raw_next<=200 else None
+        summary.append({
+            'key':set_key,'label':spec.get('label',set_key),'stat':spec['stat'],
+            'stat_label':STAT_LABELS[spec['stat']],'count':count,'total':total,
+            'bonus':bonus,'next_count':next_count,'next_bonus':next_bonus,
+        })
+    summary.sort(key=lambda row:(-row['count'],row['label']))
+    return summary
+
+
+def jewelry_set_bonuses(items):
+    totals={}
+    for row in jewelry_set_summary(items):
+        if row['bonus']:totals[row['stat']]=totals.get(row['stat'],0)+row['bonus']
+    return totals
 
 
 def stats_for(profile):
@@ -83,6 +133,7 @@ def stats_for(profile):
     belt=next((i.blueprint for i in equipped if i.equipped_slot=='belt'),None)
     bonus=protection_set_bonus(armor,belt)
     for key in ('weapon_prot','arrow_prot','fire_prot','magic_prot'):totals[key]+=bonus
+    for key,value in jewelry_set_bonuses(equipped).items():totals[key]+=value
     return totals
 
 

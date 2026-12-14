@@ -415,6 +415,21 @@ class ItemBluePrint(models.Model):
         return {'spell':entry[0],'scroll':entry[1]} if entry else None
 
     @property
+    def jewelry_set_card(self):
+        spec=(self.original_stats or {}).get('browser_jewelry_set')
+        if not isinstance(spec,dict) or not isinstance(spec.get('bonuses'),dict):return None
+        from .equipment import STAT_LABELS
+        stat=spec.get('stat')
+        if stat not in STAT_LABELS:return None
+        return {
+            'label':spec.get('label',''),
+            'piece':spec.get('piece',''),
+            'stat_label':STAT_LABELS[stat].lower(),
+            'bonus_2':spec['bonuses'].get('2',0),
+            'bonus_3':spec['bonuses'].get('3',0),
+        }
+
+    @property
     def magic_supported(self):
         from .magic import BY_CODE
         return self.catalog_key in BY_CODE

@@ -7,12 +7,12 @@ Zakres bieżącej paczki. Zakres integracji #32 pozostaje częściowy w stosunku
 | Zakres | Stan tego etapu |
 |---|---|
 | Katalog źródłowy | 877 tożsamości przedmiotów, 85 kodów stworzeń, 352 kodów NPC, 35 punktów podróży; stronicowany podgląd z odnośnikami |
-| Parametry | 810 pozycji z jednoznacznymi faktami liczbowymi/efektami (paczka NK v2); 192 wzory obsługiwane przez zwykłego kupca, z bramkami |
+| Parametry | 810 pozycji z jednoznacznymi faktami liczbowymi/efektami (paczka NK v3); 201 wzorów obsługiwanych przez zwykłego kupca, z bramkami |
 | Ilustracje przedmiotów | 869 przypisań źródłowych (6 przejrzanych wyjątków w rejestrze przeglądu); 8 archiwalnych wariantów ma jawne ilustracje kategorii |
 | Opisy przedmiotów | 877 autorskich polskich opisów kart katalogu i kupca opartych wyłącznie na zweryfikowanych faktach, bez kopiowania prozy wiki |
 | Wyprawy | 67 populacji polowań w 9 grupach, 8 nowych bossów; istniejący Feomathar pozostaje smokiem ognia |
 | Kampania | 15 nowych kontraktów mieszkańca, rozdziały 9–10, połączonych z 8 zadaniami pierwszej wyprawy Jarkendaru |
-| Ekwipunek | Broń, pancerze, zwykłe ozdoby, amunicja, osobny slot pasa i 6 zweryfikowanych połączeń pasa z pancerzem |
+| Ekwipunek | Broń, pancerze, zwykłe ozdoby, amunicja, osobny slot pasa, 6 połączeń pasa z pancerzem oraz 3 komplety ozdób Jarkendaru (wojownika, kapłana, uzdrowiciela) |
 | Zasoby | Działające jednorazowe/percentowe odnowienie zdrowia i many, bez sztucznego przyznawania trwałych atrybutów |
 | Magia | Dwa własne wzory VI kręgu: Deszcz Ognia i Grom, runy i zwoje; balans i działanie na jednego przeciwnika są adaptacją |
 
@@ -43,9 +43,19 @@ Pierwszy skrypt przypina rewizje i waliduje pobrane ilustracje; cache artykułó
 
 Oddzielne przypadki sprawdzają płatne wyposażenie maga Ognia, maga Wody i łucznika oraz pięć przygotowanych frakcji botów. Szybkie kontrakty są w `simulate_release --suite quick`, przejścia w `campaign`, tempo w `pacing`; nie trzeba uruchamiać całego audytu przy każdej zmianie.
 
-#32 obejmuje odłożone efekty specjalne, trwałe mikstury, przyzwania, przemiany, teleporty, komplety ozdób i oryginalne interakcje NPC. #128 jest ukończone. Macierz rozszerzona po wydaniu obejmuje jedenaście organicznych dróg z różnymi buildami i frakcjami do rangi 8, finału NK i pierwszych regionalnych wart. Długoterminowa gospodarka i ocena satysfakcji pozostają w backlogu #9. [Poradnik i metoda](BUILD_PLAYTHROUGHS.md) · [Weryfikacja 25 XI](SOLO_PLAYTEST.md#weryfikacja-25-xi).
+#32 obejmuje odłożone efekty specjalne, trwałe mikstury, przyzwania, przemiany, teleporty i oryginalne interakcje NPC. #128 jest ukończone. Macierz rozszerzona po wydaniu obejmuje jedenaście organicznych dróg z różnymi buildami i frakcjami do rangi 8, finału NK i pierwszych regionalnych wart. Długoterminowa gospodarka i ocena satysfakcji pozostają w backlogu #9. [Poradnik i metoda](BUILD_PLAYTHROUGHS.md) · [Weryfikacja 25 XI](SOLO_PLAYTEST.md#weryfikacja-25-xi).
 
 Końcowa krótka próba 250 botów (125+125), połączenie i sesje: 126 żądań HTTP, 0 błędów HTTP/decyzji, szczyt 75,53 MiB RAM, p95 HTTP155,87 ms, CPU39,85% jednego rdzenia. To pomiar lokalny przez 20 s po rozgrzaniu, nie gwarancja hostingu ani wynik wielodniowej gospodarki.
+
+## Paczka NK v3 — komplety ozdób Jarkendaru (grudzień 2026)
+
+Wersja **3** katalogu `gothic2-items.json` aktywuje **3 komplety ozdób Budowniczych z Jarkendaru** (9 przedmiotów, łączna liczba aktywnych wzorów kupca wzrosła ze **192 do 201**; wszystkie 9 pozycji miało już zweryfikowane ilustracje źródłowe `code-matched-infobox` i zostały przypięte w `gothic2-reviewed-variants.json`):
+
+- **Komplet wojownika** (`g2nk-itam_addon_str`, `g2nk-itri_addon_str_01`, `g2nk-itri_addon_str_02`): bazowo +10 / +5 / +5 ochrony przed bronią, premia zestawu +5 za 2 różne elementy i +20 za 3 różne elementy (łącznie +40 ochrony przed bronią).
+- **Komplet kapłana** (`g2nk-itam_addon_mana`, `g2nk-itri_addon_mana_01`, `g2nk-itri_addon_mana_02`): bazowo +10 / +5 / +5 many, premia zestawu +5 za 2 różne elementy i +20 za 3 różne elementy (łącznie +40 many).
+- **Komplet uzdrowiciela** (`g2nk-itam_addon_health`, `g2nk-itri_addon_health_01`, `g2nk-itri_addon_health_02`): bazowo +40 / +20 / +20 życia, premia zestawu +20 za 2 różne elementy i +80 za 3 różne elementy (łącznie +160 życia).
+
+Wszystkie 9 pozycji podlega bramce `jarkendar` (po upadku Bariery i zadaniu „Droga za portal”) oraz wymogowi poziomu 15. Premie kompletów liczą wyłącznie **unikalne klucze katalogowe** (dwa identyczne pierścienie `01` nie uruchamiają premii 2/3), są uwzględniane w `stats_for`, `compare_equipment`, widoku ekwipunku i porównania, retencji plecaka, popycie rynkowym oraz wyborze slotu pierścienia przez boty. Aktualizacja z paczek v1/v2 do v3 zachowuje ręczne korekty operatora.
 
 ## Uzupełnienie paczki NK v2 — grudzień 2026
 

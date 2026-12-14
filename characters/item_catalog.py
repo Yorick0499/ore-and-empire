@@ -9,6 +9,8 @@ from .models import ContentPack, ItemBluePrint
 PACK_PATH = Path(__file__).resolve().parent/'data/gothic1-items.json'
 NUMBER_FIELDS = {'damage','required_strength','required_dexterity','base_value','min_level','min_camp_tier','weapon_prot','arrow_prot','fire_prot','magic_prot','strength_bonus','dexterity_bonus','mana_bonus','life_bonus','heal_amount','energy_amount'}
 OPTION_FIELDS = {'weapon_type','damage_type','required_camp','stackable','merchant','tradeable','art_key'}
+JEWELRY_SET_STATS = {'weapon_prot','arrow_prot','fire_prot','magic_prot','strength_bonus','dexterity_bonus','mana_bonus','life_bonus'}
+JEWELRY_SET_PIECES = {'amulet','pierścień I','pierścień II'}
 
 
 def validate_pack(raw):
@@ -16,7 +18,7 @@ def validate_pack(raw):
     if data.get('schema') != 1 or data.get('game') not in {'GOTHIC_I','GOTHIC_II_NK'} or type(data.get('version')) is not int or data['version']<1: raise ValueError('Invalid pack version/game')
     items = data.get('items')
     if not isinstance(items,list) or not 1<=len(items)<=5000: raise ValueError('Invalid catalog size')
-    seen=set()
+    seen=set();jewelry_sets={}
     for item in items:
         key=item.get('key');kind=item.get('kind')
         if not isinstance(key,str) or not key or len(key)>100 or key in seen or not isinstance(item.get('name'),str) or not 1<=len(item['name'])<=120 or item.get('game')!=data['game']: raise ValueError('Invalid/duplicate item identity')
@@ -29,12 +31,30 @@ def validate_pack(raw):
         if not isinstance(item.get('original_stats'),dict): raise ValueError('Missing factual provenance')
         restore=item['original_stats'].get('browser_restore',{})
         if not isinstance(restore,dict) or set(restore)-{'health','mana','health_percent','mana_percent'} or any(type(v) is not int or not 0<=v<=(100 if k.endswith('percent') else 10000) for k,v in restore.items()):raise ValueError('Invalid restorative effect')
+        jset=item['original_stats'].get('browser_jewelry_set')
+        if jset is not None:
+            if kind not in {'amulet','ring'} or not isinstance(jset,dict) or set(jset)!={'key','label','piece','stat','members','bonuses'}: raise ValueError('Invalid jewelry set metadata')
+            members=jset['members'];bonuses=jset['bonuses']
+            if (not isinstance(jset['key'],str) or not jset['key'] or not isinstance(jset['label'],str) or not jset['label']
+                    or jset['piece'] not in JEWELRY_SET_PIECES or jset['stat'] not in JEWELRY_SET_STATS
+                    or not isinstance(members,list) or len(members)!=3 or len(set(members))!=3 or key not in members
+                    or any(not isinstance(m,str) or not m.startswith(prefix) for m in members)
+                    or not isinstance(bonuses,dict) or set(bonuses)!={'2','3'}
+                    or any(type(bonuses[k]) is not int for k in ('2','3'))
+                    or not (0 < bonuses['2'] < bonuses['3'] <= 200)):
+                raise ValueError('Invalid jewelry set definition')
+            signature=(jset['label'],jset['stat'],tuple(members),bonuses['2'],bonuses['3'])
+            existing=jewelry_sets.setdefault(jset['key'],(signature,set()))
+            if existing[0]!=signature: raise ValueError('Inconsistent jewelry set definition')
+            existing[1].add(key)
         description=item['original_stats'].get('browser_description','')
         if not isinstance(description,str) or len(description)>280:raise ValueError('Invalid item description')
         for field in NUMBER_FIELDS & item.keys():
             if type(item[field]) is not int or not 0<=item[field]<=1000000: raise ValueError('Invalid numeric stat')
         if item.get('weapon_type','onehand') not in {'onehand','twohand','bow','crossbow'} or item.get('damage_type','weapon') not in {'weapon','arrow','fire','magic'}: raise ValueError('Invalid weapon type')
         if not item['original_stats'].get('verified') and item.get('merchant') and kind!='ammo': raise ValueError('Unverified items cannot enter merchant stock')
+    for sig,found in jewelry_sets.values():
+        if found!=set(sig[2]): raise ValueError('Incomplete jewelry set in catalog')
     return data
 
 

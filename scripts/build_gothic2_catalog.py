@@ -64,6 +64,16 @@ def build(cache,output,assets_root):
             'itbe_addon_mil_01':('Pancerze straży',['itar_mil_l','itar_mil_m']),
             'itbe_addon_mc':('Zbroja z pancerzy pełzaczy',['itar_djg_crawler']),
         }
+        jewelry_sets={
+            'warrior':('Komplet wojownika','weapon_prot',{'2':5,'3':20},[('itam_addon_str','amulet',1200),('itri_addon_str_01','pierścień I',800),('itri_addon_str_02','pierścień II',800)]),
+            'priest':('Komplet kapłana','mana_bonus',{'2':5,'3':20},[('itam_addon_mana','amulet',2000),('itri_addon_mana_01','pierścień I',1000),('itri_addon_mana_02','pierścień II',1000)]),
+            'healer':('Komplet uzdrowiciela','life_bonus',{'2':20,'3':80},[('itam_addon_health','amulet',1600),('itri_addon_health_01','pierścień I',800),('itri_addon_health_02','pierścień II',800)]),
+        }
+        jewelry_by_code={
+            member_code:({'key':set_key,'label':label,'piece':piece,'stat':stat,'members':['g2nk-'+c for c,_,_ in members],'bonuses':bonuses},price_floor)
+            for set_key,(label,stat,bonuses,members) in jewelry_sets.items()
+            for member_code,piece,price_floor in members
+        }
         set_armors={armor for _,armors in sets.values() for armor in armors}
         reviewed_scalar=code in reviewed and 'stats' in reviewed[code]
         if extra and extra.lower() not in {'brak','-','brak.'} and not scalar_bonuses(extra) and not reviewed_scalar and code not in sets and code not in set_armors:active=False
@@ -87,11 +97,12 @@ def build(cache,output,assets_root):
             metadata['browser_restore']=restore
             if extra and extra.lower() not in {'brak','-','brak.'}:metadata['unmodeled_extra_effects']=True
         if code in sets:metadata['browser_set_bonus']={'armor_keys':['g2nk-'+k for k in sets[code][1]],'protection':5,'label':sets[code][0]}
+        if code in jewelry_by_code:metadata['browser_jewelry_set']=jewelry_by_code[code][0]
         if code in reviewed:metadata['reviewed_variant']=reviewed[code]['section']
         if faction:metadata['browser_faction']=faction
-        item={'key':key,'name':row['name'][:120],'kind':kind,'game':'GOTHIC_II_NK','source':row['source'],'original_stats':metadata,'merchant':bool(active),'tradeable':kind!='quest' and not technical,'stackable':kind in {'ammo','consumable','material'},'base_value':max(1,facts.get('value',0)) if active else 0,'min_level':min(45,max(0,(facts.get('damage',0)-10)//5,(facts.get('weapon_prot',0)-20)//4)),'min_camp_tier':tier,**stats}
+        item={'key':key,'name':row['name'][:120],'kind':kind,'game':'GOTHIC_II_NK','source':row['source'],'original_stats':metadata,'merchant':bool(active),'tradeable':kind!='quest' and not technical,'stackable':kind in {'ammo','consumable','material'},'base_value':max(1,facts.get('value',0)) if active else 0,'min_level':max(15 if code in jewelry_by_code else 0,min(45,max(0,(facts.get('damage',0)-10)//5,(facts.get('weapon_prot',0)-20)//4))),'min_camp_tier':tier,**stats}
         if active and kind!='ammo':
-            item['base_value']=max(item['base_value'],facts.get('damage',0)*3,facts.get('weapon_prot',0)*20,sum(facts.get(k,0) for k in ('strength_bonus','dexterity_bonus','mana_bonus','life_bonus'))*40)
+            item['base_value']=max(item['base_value'],jewelry_by_code[code][1] if code in jewelry_by_code else 0,facts.get('damage',0)*3,facts.get('weapon_prot',0)*20,sum(facts.get(k,0) for k in ('strength_bonus','dexterity_bonus','mana_bonus','life_bonus'))*40)
         if active:metadata['browser_price']=item['base_value']
         if kind=='weapon':item.update(weapon_type=weapon_type,damage_type='arrow' if weapon_type in {'bow','crossbow'} else 'weapon')
         if kind=='ammo':metadata['ammo_type']='bolt' if 'bolt' in code else 'arrow'
@@ -124,7 +135,7 @@ def build(cache,output,assets_root):
                 if kind=='ammo' and 'bolt' in code:target='k2_item_bolt'
                 assets[art_key]={**assets[target],'mapping':'category-reference','mapped_from':target}
         item['art_key']=art_key;items.append(item)
-    pack={'schema':1,'game':'GOTHIC_II_NK','version':2,'source':source['title'],'source_revision':source['revid'],'items':items}
+    pack={'schema':1,'game':'GOTHIC_II_NK','version':3,'source':source['title'],'source_revision':source['revid'],'items':items}
     index={'schema':1,'game':'GOTHIC_II_NK','source':'https://gothic.fandom.com/pl/wiki/Lista_kod%C3%B3w_do_Gothic_II%3A_Noc_Kruka','revision':source['revid'],'retrieved':'2026-11-12','counts':{k:len(v) for k,v in groups.items()},'digests':{k:index_digest(v) for k,v in groups.items()},'scope':'All insertion identities from pinned source; not proof of complete gameplay or quest coverage.',**groups}
     from characters.item_catalog import validate_pack
     validate_pack(json.dumps(pack).encode())

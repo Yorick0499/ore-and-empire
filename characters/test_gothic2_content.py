@@ -65,8 +65,12 @@ class SourceParserTests(SimpleTestCase):
         self.assertTrue(all(i['art_key'] in assets for i in pack['items']))
         self.assertEqual(sum(assets[i['art_key']].get('mapping')=='code-matched-infobox' for i in pack['items']),818)
         self.assertEqual(sum(i['original_stats']['verified'] for i in pack['items']),810)
-        self.assertEqual(sum(i['merchant'] for i in pack['items']),192)
+        self.assertEqual(sum(i['merchant'] for i in pack['items']),201)
+        self.assertEqual(sum(bool(i['original_stats'].get('browser_jewelry_set')) for i in pack['items']),9)
         self.assertTrue(all(isinstance(i['original_stats'].get('browser_description'),str) and 10<=len(i['original_stats']['browser_description'])<=280 for i in pack['items']))
+        broken=copy.deepcopy(pack)
+        broken['items']=[i for i in broken['items'] if i['key']!='g2nk-itri_addon_str_02']
+        with self.assertRaises(ValueError):validate_pack(json.dumps(broken).encode())
 
     def test_podnazwa_tabber_code_ranges_and_multi_variant_guards(self):
         text='''{{Broń
@@ -154,20 +158,26 @@ class NkInstallationTests(TestCase):
             with self.subTest(portal=portal), patch('characters.jarkendar.unlocked', return_value=portal):
                 self.assertCountEqual(visible_stock(mage, stock), [row for row in rows if gear_allowed(mage, row)])
 
-    def test_v1_to_v2_upgrade_activates_untouched_items_and_preserves_operator_edits(self):
+    def test_v1_to_v3_upgrade_activates_untouched_items_and_preserves_operator_edits(self):
         v1_path = PACK_PATH.parent / 'gothic2-items-v1-reference.json'
         install_catalog(v1_path.read_bytes())
         paladin = ItemBluePrint.objects.get(catalog_key='g2nk-itmw_1h_pal_sword')
+        warrior_amulet = ItemBluePrint.objects.get(catalog_key='g2nk-itam_addon_str')
         self.assertFalse(paladin.merchant)
+        self.assertFalse(warrior_amulet.merchant)
         edited = ItemBluePrint.objects.get(catalog_key='g2nk-itmw_1h_sld_sword')
         edited.base_value = 777
         edited.save()
         pack, created = self.install()
-        self.assertEqual((pack.version, created), (2, 0))
+        self.assertEqual((pack.version, created), (3, 0))
         paladin.refresh_from_db()
+        warrior_amulet.refresh_from_db()
         edited.refresh_from_db()
         self.assertTrue(paladin.merchant)
         self.assertEqual((paladin.damage, paladin.required_strength), (60, 60))
+        self.assertTrue(warrior_amulet.merchant)
+        self.assertEqual((warrior_amulet.weapon_prot, warrior_amulet.min_level), (10, 15))
+        self.assertEqual(warrior_amulet.original_stats['browser_jewelry_set']['key'], 'warrior')
         self.assertTrue(paladin.catalog_description)
         self.assertEqual(edited.base_value, 777)
 

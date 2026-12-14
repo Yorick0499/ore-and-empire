@@ -76,6 +76,60 @@
       "section": "Gothic II: Noc Kruka (typ drugi)",
       "match": {"Obrażenia": "45 (typ pierwszy), 90 (typ drugi)"},
       "stats": {"value": 1200, "damage": 90, "required_strength": 60}
+    },
+    "itam_addon_str": {
+      "source_revision": 578967,
+      "section": "Gothic II: Noc Kruka (komplet wojownika)",
+      "match": {"Ochrona": "Broń:, Sam amulet: 10, Amulet i pierścień: 20, Pełen zestaw: 40"},
+      "stats": {"value": 1000, "weapon_prot": 10}
+    },
+    "itri_addon_str_01": {
+      "source_revision": 559960,
+      "section": "Gothic II: Noc Kruka (komplet wojownika)",
+      "match": {"Ochrona": "Broń:, Jeden pierścień: 5, Dwa pierścienie: 15, Amulet i pierścień: 20, Pełen zestaw: 40"},
+      "stats": {"value": 500, "weapon_prot": 5}
+    },
+    "itri_addon_str_02": {
+      "source_revision": 559960,
+      "section": "Gothic II: Noc Kruka (komplet wojownika)",
+      "match": {"Ochrona": "Broń:, Jeden pierścień: 5, Dwa pierścienie: 15, Amulet i pierścień: 20, Pełen zestaw: 40"},
+      "stats": {"value": 500, "weapon_prot": 5}
+    },
+    "itam_addon_mana": {
+      "source_revision": 551127,
+      "section": "Gothic II: Noc Kruka (komplet kapłana)",
+      "match": {"Dodatkowe": "Sam amulet: mana +10, Amulet i pierścień: mana +20, Pełen zestaw: mana +40"},
+      "stats": {"value": 2000, "mana_bonus": 10}
+    },
+    "itri_addon_mana_01": {
+      "source_revision": 570075,
+      "section": "Gothic II: Noc Kruka (komplet kapłana)",
+      "match": {"Dodatkowe": "Jeden pierścień: mana +5, Dwa pierścienie: mana +15, Amulet i pierścień: mana +20, Pełen zestaw: mana +40"},
+      "stats": {"value": 1000, "mana_bonus": 5}
+    },
+    "itri_addon_mana_02": {
+      "source_revision": 570075,
+      "section": "Gothic II: Noc Kruka (komplet kapłana)",
+      "match": {"Dodatkowe": "Jeden pierścień: mana +5, Dwa pierścienie: mana +15, Amulet i pierścień: mana +20, Pełen zestaw: mana +40"},
+      "stats": {"value": 1000, "mana_bonus": 5}
+    },
+    "itam_addon_health": {
+      "source_revision": 551126,
+      "section": "Gothic II: Noc Kruka (komplet uzdrowiciela)",
+      "match": {"Dodatkowe": "Sam amulet: życie +40, Amulet i pierścień: życie +80, Pełen zestaw: życie +160"},
+      "stats": {"value": 800, "life_bonus": 40}
+    },
+    "itri_addon_health_01": {
+      "source_revision": 570076,
+      "section": "Gothic II: Noc Kruka (komplet uzdrowiciela)",
+      "match": {"Dodatkowe": "Jeden pierścień: życie +20, Dwa pierścienie: życie +60, Amulet i pierścień: życie +80, Pełen zestaw: życie +160"},
+      "stats": {"value": 400, "life_bonus": 20}
+    },
+    "itri_addon_health_02": {
+      "source_revision": 570076,
+      "section": "Gothic II: Noc Kruka (komplet uzdrowiciela)",
+      "match": {"Dodatkowe": "Jeden pierścień: życie +20, Dwa pierścienie: życie +60, Amulet i pierścień: życie +80, Pełen zestaw: życie +160"},
+      "stats": {"value": 400, "life_bonus": 20}
     }
   }
 }
